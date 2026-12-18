@@ -426,7 +426,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </sc-if>
 
 <sc-if value="{{ bridgeOn }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ skipBridge }}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 39; overflow: hidden; background: #06132E; opacity: {{ bridgeOpacity }}; transform: {{ bridgeTransform }}; filter: {{ bridgeFilter }}; transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease">
+<div onClick="{{ skipBridge }}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 39; overflow: hidden; background: #06132E; opacity: {{ bridgeOpacity }}; transform: {{ bridgeTransform }}; filter: {{ bridgeFilter }}; transition: opacity 1.4s ease-in-out">
 <video ref="{{ bridgeRef }}" src="assets/382384e6d5b76f1240e42fc48bd5f102.mp4" muted="" playsinline="" preload="auto" onEnded="{{ endBridge }}" onError="{{ endBridge }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(6, 19, 46, 0) 55%, rgba(4, 12, 32, 0.55) 100%)"></div>
 </div>
@@ -926,7 +926,7 @@ class Component extends DCLogic {
         if (this.bridge) this.bridge.pause();
         this.setState({ phase: 'cabin', bridgeOut: false, toast: 'welcome' });
         this.showToast();
-      }, this.reduced() ? 0 : 950);
+      }, this.reduced() ? 0 : 1450);
     };
     this.skipBridge = () => this.endBridge();
     this.view = null; this.video = null; this.follow = null; this.drag = null; this.moved = false;
@@ -1214,7 +1214,7 @@ class Component extends DCLogic {
       streakText: t.streakZh.replace('{n}', this.streakOf(s.tickets)), countText: t.countZh.replace('{n}', s.tickets.length),
       checkedToday: s.tickets.some((x) => x.day === this.dayKey(new Date())), notChecked: !s.tickets.some((x) => x.day === this.dayKey(new Date())), checkIn: this.checkIn,
       tickets: s.tickets.slice().reverse().map((x) => ({ name: x.name || '—', from: x.from || '—', to: x.to || '—', seat: x.seat || '—', gate: x.gate || '—', dshort: (x.date || '').slice(5), day: x.day })),
-      week: (() => { const out = []; const have = {}; s.tickets.forEach((x) => { have[x.day] = true; }); const now = new Date(); for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); const on = !!have[this.dayKey(d)]; out.push({ l: t.wk[d.getDay()], bc: on ? '#9CC4EC' : 'rgba(200,208,217,0.35)', bg: on ? '#2E6EC4' : 'transparent', fg: on ? '#FFFFFF' : '#C8D0D9' }); } return out; })(), bub2: t.bub2.replace('{from}', s.tk.from || '…').replace('{to}', s.tk.to || '…'), introOn: s.phase === 'loading' || s.phase === 'fading', bridgeOn: s.phase === 'fading' || s.phase === 'bridge', bridgeOpacity: s.bridgeOut ? '0' : '1', bridgeTransform: s.bridgeOut ? 'scale(1.08)' : 'scale(1)', bridgeFilter: s.bridgeOut ? 'blur(10px) brightness(1.2)' : 'none', bridgeRef: this.bridgeRef, skipBridge: this.skipBridge, endBridge: this.endBridge,
+      week: (() => { const out = []; const have = {}; s.tickets.forEach((x) => { have[x.day] = true; }); const now = new Date(); for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); const on = !!have[this.dayKey(d)]; out.push({ l: t.wk[d.getDay()], bc: on ? '#9CC4EC' : 'rgba(200,208,217,0.35)', bg: on ? '#2E6EC4' : 'transparent', fg: on ? '#FFFFFF' : '#C8D0D9' }); } return out; })(), bub2: t.bub2.replace('{from}', s.tk.from || '…').replace('{to}', s.tk.to || '…'), introOn: s.phase === 'loading' || s.phase === 'fading', bridgeOn: s.phase === 'fading' || s.phase === 'bridge', bridgeOpacity: s.bridgeOut ? '0' : '1', bridgeTransform: 'none', bridgeFilter: 'none', bridgeRef: this.bridgeRef, skipBridge: this.skipBridge, endBridge: this.endBridge,
       introOpacity: s.phase === 'fading' ? '0' : '1',
       skipIntro: this.skipIntro,
       hud: this.hudView(),

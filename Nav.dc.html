@@ -66,12 +66,14 @@ body { margin: 0; }
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="站内信" style="position: absolute; top: 54px; right: 0; width: min(360px, 88vw); box-sizing: border-box; padding: 18px; border-radius: 16px; background: rgba(12, 22, 40, 0.97); border: 1px solid rgba(156, 196, 236, 0.45); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 0 28px rgba(91, 155, 213, 0.2); display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="font-size: 16px; font-weight: 700; letter-spacing: 0.06em">站内信</span>
-<button onClick="{{ readAll }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.4); background: none; color: #E4EBF3; font: inherit; font-size: 12px">全部标为已读</button>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: 0.06em">站内信<span style="min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 7px; border-radius: 999px; background: rgba(91, 155, 213, 0.25); border: 1px solid rgba(156, 196, 236, 0.5); font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ unreadText }}</span></span>
+<button onClick="{{ readAll }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.4); background: none; color: #E4EBF3; font: inherit; font-size: 13px">全部标为已读</button>
 </div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<div role="group" aria-label="筛选站内信" style="display: flex; gap: 8px"><button onClick="{{ fltAll }}" aria-pressed="{{ fltAllOn }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ fltAllBorder }}; background: {{ fltAllBg }}; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700">全部</button><button onClick="{{ fltUnread }}" aria-pressed="{{ fltUnreadOn }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ fltUnreadBorder }}; background: {{ fltUnreadBg }}; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700">未读</button></div>
+<sc-if value="{{ noNotes }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 28px 12px; border-radius: 12px; background: rgba(19, 34, 61, 0.5); text-align: center; font-size: 14px; color: #C8D0D9">没有未读消息，已全部看完。</p></sc-if>
+<ul style="margin: 0; padding: 0 2px 0 0; list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: min(52vh, 380px); overflow-y: auto">
 <sc-for list="{{ notes }}" as="n" hint-placeholder-count="3">
-<li style="display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: {{ n.bg }}; font-size: 13px; line-height: 1.6; color: #E4EBF3"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: {{ n.dot }}"></span><span>{{ n.text }}</span></li>
+<li><button onClick="{{ n.tap }}" aria-label="{{ n.aria }}" style="width: 100%; box-sizing: border-box; min-height: 44px; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px; border-radius: 12px; border: 1px solid {{ n.border }}; background: {{ n.bg }}; color: #E4EBF3; font: inherit"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid {{ n.color }}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ n.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"/></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; color: #FFFFFF"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ n.dot }}"></span>{{ n.title }}</span><span style="flex: none; font-size: 12px; font-weight: 500; color: #C8D0D9">{{ n.time }}</span></span><span style="font-size: 13px; line-height: 1.6; color: #C8D0D9">{{ n.text }}</span></span></button></li>
 </sc-for>
 </ul>
 <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #C8D0D9">示例通知。审核与认证结果将同时通过站内信与邮件发送。</p>
@@ -112,7 +114,7 @@ body { margin: 0; }
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","archive","academy","news","space","ranks","studio","cert","about","submit","volunteer"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { open: false, read: false, more: false, auth: false, tab: 'login', done: false, user: '' }; }
+  constructor(props) { super(props); this.state = { open: false, readIds: [], flt: 'all', more: false, auth: false, tab: 'login', done: false, user: '' }; }
   renderVals() {
     const active = this.props.active ?? 'home';
     const s = this.state;
@@ -132,6 +134,11 @@ class Component extends DCLogic {
       '认证申请已送达，敬请等待回复。'
     ];
     const isReg = s.tab === 'reg';
+    const meta = [{ title: '作品审核进度', time: '刚刚', d: 'M5 12.5l4.5 4.5L19 7.5', c: '#9CC4EC' }, { title: '审核未通过', time: '2 小时前', d: 'M12 7v6M12 17h.01', c: '#FFB4A8' }, { title: '认证申请', time: '昨天', d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z', c: '#9CC4EC' }];
+    const all = raw.map((t, i) => ({ i, text: t, m: meta[i], isRead: s.readIds.indexOf(i) >= 0 }));
+    const shown = all.filter((n) => s.flt === 'all' || !n.isRead);
+    const unreadN = all.filter((n) => !n.isRead).length;
+    const tabStyle = (on) => ({ bg: on ? '#1A56B0' : 'rgba(19, 34, 61, 0.6)', border: on ? '#9CC4EC' : 'rgba(200, 208, 217, 0.3)' });
     const pill = (on) => ({ bg: on ? '#1A56B0' : 'rgba(19, 34, 61, 0.6)', border: on ? '#9CC4EC' : 'rgba(200, 208, 217, 0.3)' });
     return {
       items: defs.map((d) => ({ label: d.label, href: d.href, isActive: d.key === active, current: d.key === active ? 'page' : 'false', color: d.key === active ? '#FFFFFF' : '#C8D0D9' })),
@@ -139,10 +146,14 @@ class Component extends DCLogic {
       toggleMore: () => this.setState({ more: !s.more, open: false }),
       more: [{ label: '上传作品', href: 'Submit.dc.html' }, { label: '修图工坊', href: 'Studio.dc.html' }, { label: '摄影师认证', href: 'Certification.dc.html' }, { label: '志愿者活动', href: 'Volunteer.dc.html' }, { label: '关于我们', href: 'About.dc.html' }, { label: '常见问题', href: 'Faq.dc.html' }],
       open: s.open, expanded: s.open ? 'true' : 'false',
-      hasUnread: !s.read, unread: '3', bellLabel: s.read ? '站内信，没有未读' : '站内信，3 条未读',
+      hasUnread: unreadN > 0, unread: String(unreadN), unreadText: unreadN > 0 ? unreadN + ' 未读' : '已读', bellLabel: unreadN > 0 ? '站内信，' + unreadN + ' 条未读' : '站内信，没有未读',
+      noNotes: shown.length === 0,
+      fltAll: () => this.setState({ flt: 'all' }), fltUnread: () => this.setState({ flt: 'unread' }),
+      fltAllOn: s.flt === 'all' ? 'true' : 'false', fltUnreadOn: s.flt === 'unread' ? 'true' : 'false',
+      fltAllBg: tabStyle(s.flt === 'all').bg, fltAllBorder: tabStyle(s.flt === 'all').border, fltUnreadBg: tabStyle(s.flt === 'unread').bg, fltUnreadBorder: tabStyle(s.flt === 'unread').border,
       toggle: () => this.setState({ open: !s.open, more: false }),
-      readAll: () => this.setState({ read: true }),
-      notes: raw.map((t) => ({ text: t, dot: s.read ? 'rgba(200, 208, 217, 0.4)' : '#5B9BD5', bg: s.read ? 'rgba(19, 34, 61, 0.5)' : 'rgba(26, 86, 176, 0.28)' })),
+      readAll: () => this.setState({ readIds: [0, 1, 2] }),
+      notes: shown.map((n) => ({ text: n.text, title: n.m.title, time: n.m.time, d: n.m.d, color: n.isRead ? '#C8D0D9' : n.m.c, dot: n.isRead ? 'transparent' : '#5B9BD5', bg: n.isRead ? 'rgba(19, 34, 61, 0.5)' : 'rgba(26, 86, 176, 0.28)', border: n.isRead ? 'rgba(200, 208, 217, 0.15)' : 'rgba(156, 196, 236, 0.45)', aria: n.m.title + (n.isRead ? '，已读' : '，未读，点击标为已读'), tap: () => { if (!n.isRead) this.setState({ readIds: s.readIds.concat([n.i]) }); } })),
       loggedIn: !!s.user, loggedOut: !s.user, who: s.user,
       logout: () => this.setState({ user: '' }),
       authOpen: s.auth, authTitle: isReg ? '注册' : '登录', isReg, authDone: s.done, authForm: !s.done,
