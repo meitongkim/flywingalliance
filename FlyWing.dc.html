@@ -67,6 +67,16 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .fwa-mm, .fwa-mm-img, .fwa-mm-box { animation: none; transition: none; } }
 @keyframes fwaRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .fwa-rise { animation: fwaRise 0.6s ease-out both; }
+.fwa-win { cursor: inherit; border: 2px solid rgba(143, 220, 255, 0); border-radius: 50%; transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+.fwa-win:hover, .fwa-win:focus-visible { border-color: rgba(143, 220, 255, 0.9); background: rgba(143, 220, 255, 0.12); box-shadow: 0 0 26px rgba(91, 155, 213, 0.75), inset 0 0 22px rgba(91, 155, 213, 0.35); outline: none; }
+@keyframes fwaBubble { 0% { opacity: 0; transform: translateY(24px) scale(0.5); } 55% { opacity: 1; transform: translateY(-6px) scale(1.07); } 78% { transform: translateY(2px) scale(0.98); } 100% { opacity: 1; transform: none; } }
+@keyframes fwaTicketIn { 0% { opacity: 0; transform: perspective(1200px) rotateX(-78deg) translateY(30px) scale(0.9); } 70% { opacity: 1; transform: perspective(1200px) rotateX(8deg) scale(1.01); } 100% { opacity: 1; transform: perspective(1200px) rotateX(0) scale(1); } }
+@keyframes fwaStubIn { 0% { opacity: 0; transform: translate(40vw, 38vh) scale(2.4) rotate(-4deg); } 100% { opacity: 1; transform: none; } }
+.fwa-stub { animation: fwaStubIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.fwa-stub:hover, .fwa-stub:focus-visible { transform: translateY(-3px) rotate(-1.5deg); box-shadow: 0 0 26px rgba(91, 155, 213, 0.75); }
+.fwa-tkin { box-sizing: border-box; width: 100%; background: none; border: none; outline: none; padding: 0; margin: 0; color: #FFFFFF; font-family: 'Montserrat', 'Noto Sans SC', sans-serif; text-shadow: 0 0 10px rgba(91, 155, 213, 0.55); }
+.fwa-tkin::placeholder { color: rgba(200, 208, 217, 0.4); }
+.fwa-tkin:focus { background: rgba(91, 155, 213, 0.16); border-radius: 6px; }
 @keyframes fwaIdleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes fwaHintPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
 .fwa-idle { animation: fwaIdleFloat 7s ease-in-out infinite; }
@@ -83,7 +93,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 .fwa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .fwa-active-dot, .fwa-node, .fwa-flow, .fwa-caret { animation: none; } }
 
-@media (prefers-reduced-motion: reduce) { .fwa-idle, .fwa-hint { animation: none; } .fwa-ping, .fwa-rise { animation: none; } .fwa-station, .fwa-mark, .fwa-zone { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fwa-idle, .fwa-hint, .fwa-stub, .fwa-win { animation: none; transition: none; } [aria-label^="登机牌"] * { animation: none !important; } .fwa-ping, .fwa-rise { animation: none; } .fwa-station, .fwa-mark, .fwa-zone { transition: none; } }
 </style>
 </helmet>
 <div class="fwa-root" onPointerMove="{{ onRootMove }}" onPointerLeave="{{ onRootLeave }}" style="position: relative; width: 100%; height: 100vh; min-height: 720px; overflow: hidden; background: #0F1A2E; color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
@@ -109,6 +119,8 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <div aria-hidden="true" style="position: absolute; pointer-events: none; overflow: hidden; left: 88.782%; top: 38.38%; width: 5.929%; height: 22.676%; clip-path: polygon(31.081% 0.0%, 100.0% 5.59%, 68.919% 100.0%, 0.0% 90.683%); background: radial-gradient(100% 100% at 50% 40%, rgba(26, 86, 176, 0.55), rgba(6, 14, 30, 0.94)); box-shadow: inset 0 0 18px rgba(91, 155, 213, 0.5); display: flex; align-items: center; justify-content: center">
 <svg width="46%" height="30%" viewBox="0 0 24 24" fill="none" stroke="#E4F2FF" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg>
 </div>
+<button class="fwa-win fwa-btn" onClick="{{ openWin }}" aria-label="{{ t.winAria }}" title="{{ t.winAria }}" style="position: absolute; left: 87.3%; top: 27%; width: 4.4%; height: 19%; padding: 0; background: none; font: inherit; z-index: 3"></button>
+<button class="fwa-win fwa-btn" onClick="{{ openWin }}" aria-label="{{ t.winAria }}" title="{{ t.winAria }}" style="position: absolute; left: 94.3%; top: 28%; width: 5.7%; height: 16%; padding: 0; background: none; font: inherit; z-index: 3"></button>
 <button class="fwa-door fwa-btn" onClick="{{ openEgg }}" aria-label="进入驾驶舱（彩蛋） Enter the cockpit" title="进入驾驶舱" style="position: absolute; left: 40.7%; top: 15.9%; width: 18.5%; height: 36.4%; padding: 0; background: none; font: inherit; z-index: 2"></button>
 <div class="fwa-zw {{ st.archive.cls }}" style="position: absolute; inset: 0; pointer-events: none">
 <a class="fwa-hit fwa-btn" href="{{ st.archive.href }}" onClick="{{ st.archive.open }}" aria-label="{{ st.archive.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(0.000% 13.239%, 4.607% 15.845%, 6.010% 17.394%, 11.619% 20.423%, 12.740% 21.338%, 16.907% 23.592%, 17.628% 24.577%, 21.114% 26.197%, 21.114% 40.352%, 17.628% 40.282%, 16.627% 39.930%, 12.500% 39.789%, 11.418% 39.366%, 6.010% 39.085%, 4.207% 38.873%, 0.000% 38.239%); pointer-events: auto; font: inherit"></a>
@@ -266,6 +278,41 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </div>
 </sc-if>
 
+<sc-if value="{{ winOn }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{ t.winAria }}" onClick="{{ closeWin }}" style="position: absolute; inset: 0; z-index: 28; background: rgba(3, 8, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; animation: fwaEggBgIn 0.3s ease-out both; overflow: auto">
+<div onClick="{{ stopWin }}" style="width: min(940px, 100%); display: flex; flex-direction: column; align-items: center; gap: 20px">
+<sc-if value="{{ win1 }}" hint-placeholder-val="{{ true }}">
+<button class="fwa-btn" onClick="{{ nextWin }}" style="position: relative; max-width: 560px; padding: 24px 32px 20px; border-radius: 28px; border: 1.5px solid #9CC4EC; background: rgba(15, 26, 46, 0.95); box-shadow: 0 0 34px rgba(91, 155, 213, 0.55); color: #FFFFFF; font: inherit; font-size: clamp(18px, 3.4vw, 24px); font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; text-align: center; animation: fwaBubble 0.6s cubic-bezier(0.34, 1.2, 0.64, 1) both">
+<span style="display: block">{{ t.bub1 }}</span>
+<span class="fwa-hint" style="display: block; margin-top: 10px; font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: #9CC4EC">▸ {{ t.tap }}</span>
+<span aria-hidden="true" style="position: absolute; left: 44px; bottom: -10px; width: 18px; height: 18px; transform: rotate(45deg); background: rgba(15, 26, 46, 0.95); border-right: 1.5px solid #9CC4EC; border-bottom: 1.5px solid #9CC4EC"></span>
+</button>
+</sc-if>
+<sc-if value="{{ win2 }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; max-width: 620px; padding: 16px 26px; border-radius: 24px; border: 1.5px solid #9CC4EC; background: rgba(15, 26, 46, 0.95); box-shadow: 0 0 30px rgba(91, 155, 213, 0.5); font-size: clamp(15px, 2.8vw, 19px); font-weight: 700; letter-spacing: 0.04em; line-height: 1.6; text-align: center; animation: fwaBubble 0.55s cubic-bezier(0.34, 1.2, 0.64, 1) both">{{ bub2 }}
+<span aria-hidden="true" style="position: absolute; left: 50%; margin-left: -9px; bottom: -10px; width: 18px; height: 18px; transform: rotate(45deg); background: rgba(15, 26, 46, 0.95); border-right: 1.5px solid #9CC4EC; border-bottom: 1.5px solid #9CC4EC"></span>
+</div>
+<div style="width: 100%; container-type: inline-size; animation: fwaTicketIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both">
+<div style="position: relative; width: 100%; aspect-ratio: 1800 / 778; filter: drop-shadow(0 0 22px rgba(91, 155, 213, 0.5))">
+<img src="assets/7b78bd8c2241efa39de0a7d7cb70dd15.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none">
+<span aria-hidden="true" style="position: absolute; left: calc(28.21% + 1.4cqw); top: calc(15.76% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lName }}</span><input class="fwa-tkin" type="text" maxlength="24" value="{{ tk.name }}" onInput="{{ on.name }}" placeholder="{{ t.phName }}" aria-label="{{ t.lName }}" style="position: absolute; left: calc(28.21% + 1.6cqw); top: calc(15.76% + 2.6cqw); width: calc(51.31% - 3.2cqw); height: calc(15.12% - 3.4cqw); font-size: 4.2cqw; font-weight: 800; letter-spacing: 0.06em; text-align: left"><span aria-hidden="true" style="position: absolute; left: calc(28.21% + 1.4cqw); top: calc(34.56% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lFrom }}</span><input class="fwa-tkin" type="text" maxlength="14" value="{{ tk.from }}" onInput="{{ on.from }}" placeholder="{{ t.phCity }}" aria-label="{{ t.lFrom }}" style="position: absolute; left: calc(28.21% + 1.6cqw); top: calc(34.56% + 2.6cqw); width: calc(22.75% - 3.2cqw); height: calc(33.27% - 3.4cqw); font-size: 6.4cqw; font-weight: 800; letter-spacing: 0.06em; text-align: center"><span aria-hidden="true" style="position: absolute; left: calc(56.61% + 1.4cqw); top: calc(34.56% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lTo }}</span><input class="fwa-tkin" type="text" maxlength="14" value="{{ tk.to }}" onInput="{{ on.to }}" placeholder="{{ t.phCity }}" aria-label="{{ t.lTo }}" style="position: absolute; left: calc(56.61% + 1.6cqw); top: calc(34.56% + 2.6cqw); width: calc(22.91% - 3.2cqw); height: calc(33.27% - 3.4cqw); font-size: 6.4cqw; font-weight: 800; letter-spacing: 0.06em; text-align: center"><span aria-hidden="true" style="position: absolute; left: calc(28.21% + 1.4cqw); top: calc(71.43% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lSeat }}</span><input class="fwa-tkin" type="text" maxlength="5" value="{{ tk.seat }}" onInput="{{ on.seat }}" placeholder="{{ t.phSeat }}" aria-label="{{ t.lSeat }}" style="position: absolute; left: calc(28.21% + 1.6cqw); top: calc(71.43% + 2.6cqw); width: calc(16.02% - 3.2cqw); height: calc(19.54% - 3.4cqw); font-size: 4.6cqw; font-weight: 800; letter-spacing: 0.06em; text-align: center"><span aria-hidden="true" style="position: absolute; left: calc(45.98% + 1.4cqw); top: calc(71.43% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lGate }}</span><input class="fwa-tkin" type="text" maxlength="5" value="{{ tk.gate }}" onInput="{{ on.gate }}" placeholder="{{ t.phGate }}" aria-label="{{ t.lGate }}" style="position: absolute; left: calc(45.98% + 1.6cqw); top: calc(71.43% + 2.6cqw); width: calc(16.1% - 3.2cqw); height: calc(19.54% - 3.4cqw); font-size: 4.6cqw; font-weight: 800; letter-spacing: 0.06em; text-align: center"><span aria-hidden="true" style="position: absolute; left: calc(63.75% + 1.4cqw); top: calc(71.43% + 0.9cqw); font-size: 1.25cqw; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC; text-shadow: 0 0 8px rgba(91,155,213,0.6)">{{ t.lDate }}</span><input class="fwa-tkin" type="text" maxlength="10" value="{{ tk.date }}" onInput="{{ on.date }}" placeholder="{{ t.phDate }}" aria-label="{{ t.lDate }}" style="position: absolute; left: calc(63.75% + 1.6cqw); top: calc(71.43% + 2.6cqw); width: calc(15.78% - 3.2cqw); height: calc(19.54% - 3.4cqw); font-size: 3.3cqw; font-weight: 800; letter-spacing: 0.06em; text-align: center">
+<span aria-hidden="true" style="position: absolute; left: 87.4%; top: 67%; width: 10%; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 1.15cqw; font-weight: 700; letter-spacing: 0.22em; color: #C8D0D9; opacity: 0.85">FLYWING</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<button class="fwa-btn" onClick="{{ collectTk }}" style="min-height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); background: linear-gradient(120deg, #1A56B0 0%, #2E6EC4 55%, #5B9BD5 100%); box-shadow: 0 0 24px rgba(91, 155, 213, 0.55); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0.08em">{{ t.collect }}</button>
+<button class="fwa-btn" onClick="{{ closeWin }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.45); background: rgba(15, 26, 46, 0.7); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.06em">{{ t.later }}</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ stubOn }}" hint-placeholder-val="{{ false }}">
+<button class="fwa-stub fwa-btn" onClick="{{ openStub }}" aria-label="{{ t.stub }}" title="{{ t.stub }}" style="position: absolute; left: clamp(16px, 3vw, 40px); top: 92px; z-index: 12; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 14px; border: 1px solid rgba(143, 220, 255, 0.7); background: rgba(15, 26, 46, 0.85); box-shadow: 0 0 18px rgba(91, 155, 213, 0.4); color: #FFFFFF; font: inherit">
+<img src="assets/7b78bd8c2241efa39de0a7d7cb70dd15.webp" alt="" draggable="false" style="width: 86px; height: auto; display: block">
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em">{{ t.stub }}</span><span style="font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #9CC4EC">{{ stubLine }}</span></span>
+</button>
+</sc-if>
 <sc-if value="{{ mapOpen }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{ t.mapTitle }}" onDoubleClick="{{ closeMap }}" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #17294A 0%, #0B1528 62%, #050A15 100%); display: flex; align-items: center; justify-content: center; padding: 0; box-sizing: border-box; z-index: 20; overflow: hidden">
 <div class="fwa-rise" style="position: relative; width: 100%; height: 100%; box-sizing: border-box; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center">
@@ -642,6 +689,16 @@ var FWA_COPY = {
     selectZone: '选择舱段',
     openMap: '打开舱位图',
     dblExit: '双击空白处退出',
+    winAria: '看看窗外',
+    bub1: '哇，今天的景色真美，你不觉得吗？',
+    tap: '点击继续',
+    bub2: '今天我们从 {from} 飞往 {to}！领取你专属的登机牌吧。',
+    collect: '收藏登机牌',
+    later: '稍后再说',
+    stub: '我的登机牌',
+    toastTicket: '登机牌已收藏，点击左上角可再次修改。',
+    lName: '乘客', lFrom: '出发', lTo: '抵达', lSeat: '座位', lGate: '登机口', lDate: '日期',
+    phName: '你的名字', phCity: '城市', phSeat: '座位', phGate: '登机口', phDate: '日期',
     minimap: '舱位图',
     panLeft: '向左查看', panRight: '向右查看', close: '关闭',
     mapTitle: '舱位图',
@@ -675,6 +732,16 @@ var FWA_COPY = {
     selectZone: 'Select your zone',
     openMap: 'Open cabin map',
     dblExit: 'DOUBLE-CLICK ANYWHERE TO EXIT',
+    winAria: 'Look out the window',
+    bub1: 'Wow, what a view today. Don\'t you think?',
+    tap: 'TAP TO CONTINUE',
+    bub2: 'Today we\'re flying from {from} to {to}! Grab your custom boarding pass.',
+    collect: 'Collect ticket',
+    later: 'Maybe later',
+    stub: 'My ticket',
+    toastTicket: 'Ticket collected. Tap it at the top left to edit it again.',
+    lName: 'PASSENGER', lFrom: 'FROM', lTo: 'TO', lSeat: 'SEAT', lGate: 'GATE', lDate: 'DATE',
+    phName: 'Your name', phCity: 'City', phSeat: 'Seat', phGate: 'Gate', phDate: 'Date',
     minimap: 'CABIN MAP',
     panLeft: 'Look left', panRight: 'Look right', close: 'Close',
     mapTitle: 'Cabin map',
@@ -716,7 +783,7 @@ class Component extends DCLogic {
     this.skipGuide = () => { this.saveGuide(6); this.setState({ guide: 6, toast: 'guideDone' }); this.showToast(); };
     this.focusTarget = () => { const k = FWA_GUIDE[this.state.guide]; if (k) this.setState({ pan: this.clamp(FWA_STATIONS[k] * this.stageW() - this.state.vw * 0.5) }); };
     this.ctaMap = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ mapOpen: true }); this.goFull(); };
-    this.state = { lang: 'zh', guide: this.initialGuide, pan: 0, vw: 1440, vh: 900, dragging: false, sel: null, visited: {}, mapOpen: false, toast: null, phase: intro ? 'loading' : 'cabin', progress: 0, dec: 1, typed: 9, bridgeOut: false };
+    this.state = { lang: 'zh', guide: this.initialGuide, pan: 0, vw: 1440, vh: 900, dragging: false, sel: null, visited: {}, mapOpen: false, toast: null, phase: intro ? 'loading' : 'cabin', progress: 0, dec: 1, typed: 9, bridgeOut: false, win: 0, tkSaved: false, tk: this.defaultTicket() };
     this.tag = '逐翼而行 共览天穹';
     this.introVideo = null;
     this.introVideoRef = (el) => {
@@ -724,6 +791,17 @@ class Component extends DCLogic {
       if (el) { el.muted = true; el.loop = true; el.playsInline = true; if (this.reduced()) el.pause(); else { const p = el.play(); if (p && p.catch) p.catch(() => {}); } }
     };
     this.skipIntro = () => this.endIntro();
+    this.openWin = (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.moved) return; this.setState({ win: 1 }); };
+    this.nextWin = () => this.setState({ win: 2 });
+    this.closeWin = () => this.setState({ win: 0 });
+    this.stopWin = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+    this.openStub = () => this.setState({ win: 2 });
+    this.setTk = (k) => (e) => { const v = e && e.target ? e.target.value : ''; this.setState({ tk: Object.assign({}, this.state.tk, { [k]: v }) }); };
+    this.onTk = { name: this.setTk('name'), from: this.setTk('from'), to: this.setTk('to'), seat: this.setTk('seat'), gate: this.setTk('gate'), date: this.setTk('date') };
+    this.collectTk = () => {
+      try { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem('fwaTicket', JSON.stringify(this.state.tk)); } catch (e) {}
+      this.setState({ tkSaved: true, win: 0, toast: 'ticket' }); this.showToast();
+    };
     this.bridge = null;
     this.bridgeRef = (el) => {
       if (!el) { this.bridge = null; return; }
@@ -797,6 +875,10 @@ class Component extends DCLogic {
   }
   reduced() { return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   syncVideo() { if (!this.video) return; if (this.reduced()) this.video.pause(); else { const p = this.video.play(); if (p && p.catch) p.catch(() => {}); } }
+  defaultTicket() {
+    const d = new Date(); const p = (n) => (n < 10 ? '0' : '') + n;
+    return { name: '', from: '广州', to: '成都', seat: '12A', gate: 'A07', date: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) };
+  }
   stageW() { return Math.max(this.state.vw, (this.state.vh || 900) * FWA_RATIO); }
   clamp(v) { return Math.max(0, Math.min(this.stageW() - this.state.vw, v)); }
   measure() {
@@ -811,6 +893,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.onResize = () => this.measure();
+    try { const raw = typeof window !== 'undefined' && window.localStorage ? window.localStorage.getItem('fwaTicket') : null; if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') this.setState({ tk: Object.assign(this.defaultTicket(), o), tkSaved: true }); } } catch (e) {}
     if (typeof window !== 'undefined') {
       window.addEventListener('resize', this.onResize);
       if (typeof document !== 'undefined') document.addEventListener('fullscreenchange', this.onFs);
@@ -1003,7 +1086,7 @@ class Component extends DCLogic {
       return { label: d.label, zh: d.zh, isDone, isActive, isPending: !isDone && !isActive, color: isDone || isActive ? '#FFFFFF' : 'rgba(255, 255, 255, 0.85)' };
     });
     return {
-      introOn: s.phase === 'loading' || s.phase === 'fading', bridgeOn: s.phase === 'fading' || s.phase === 'bridge', bridgeOpacity: s.bridgeOut ? '0' : '1', bridgeTransform: s.bridgeOut ? 'scale(1.08)' : 'scale(1)', bridgeFilter: s.bridgeOut ? 'blur(10px) brightness(1.2)' : 'none', bridgeRef: this.bridgeRef, skipBridge: this.skipBridge, endBridge: this.endBridge,
+      winOn: s.win > 0, win1: s.win === 1, win2: s.win === 2, tk: s.tk, on: this.onTk, openWin: this.openWin, nextWin: this.nextWin, closeWin: this.closeWin, stopWin: this.stopWin, collectTk: this.collectTk, openStub: this.openStub, stubOn: s.tkSaved && s.win === 0, stubLine: ((s.tk.from || '—') + ' → ' + (s.tk.to || '—')), bub2: t.bub2.replace('{from}', s.tk.from || '…').replace('{to}', s.tk.to || '…'), introOn: s.phase === 'loading' || s.phase === 'fading', bridgeOn: s.phase === 'fading' || s.phase === 'bridge', bridgeOpacity: s.bridgeOut ? '0' : '1', bridgeTransform: s.bridgeOut ? 'scale(1.08)' : 'scale(1)', bridgeFilter: s.bridgeOut ? 'blur(10px) brightness(1.2)' : 'none', bridgeRef: this.bridgeRef, skipBridge: this.skipBridge, endBridge: this.endBridge,
       introOpacity: s.phase === 'fading' ? '0' : '1',
       skipIntro: this.skipIntro,
       hud: this.hudView(),
@@ -1044,7 +1127,7 @@ class Component extends DCLogic {
       sel: selCopy ? { href: FWA_PAGES[s.sel] || '#', onCta: undefined, zone: selCopy.zone, title: selCopy.title, desc: selCopy.desc, cta: selCopy.cta, chips: selCopy.chips || [], hasChips: !!selCopy.chips } : { href: '#', zone: '', title: '', desc: '', cta: '', chips: [], hasChips: false },
       exploredText: t.explored + ' ' + count + '/6',
       showToast: !!s.toast,
-      toastText: s.toast === 'unlock' ? t.toastUnlock : (s.toast === 'locked' ? g.locked : (s.toast === 'guideDone' ? g.done : (s.toast === 'step' ? g.stepDone.replace('{name}', t[FWA_GUIDE[Math.min(5, s.guide)]].name) : t.toastWelcome))),
+      toastText: s.toast === 'unlock' ? t.toastUnlock : (s.toast === 'locked' ? g.locked : (s.toast === 'guideDone' ? g.done : (s.toast === 'ticket' ? t.toastTicket : (s.toast === 'step' ? g.stepDone.replace('{name}', t[FWA_GUIDE[Math.min(5, s.guide)]].name) : t.toastWelcome)))),
       g,
       guideOn: guideActive && s.phase === 'cabin',
       guideCount: Math.min(6, s.guide + 1) + ' / 6',
