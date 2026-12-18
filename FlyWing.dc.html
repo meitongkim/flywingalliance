@@ -3,10 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>逐翼航盟 Fly-Wing Alliance</title>
-<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
-<script src="./vendor/open-from-disk.js" data-key="91176842-3f52-4b94-b7bb-4245cf00604f" data-page="FlyWing.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,9 +14,16 @@
 html, body { margin: 0; height: 100%; }
 body { background: #0F1A2E; }
 a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
-.fwa-root, .fwa-root button, .fwa-root a { cursor: url(./assets/60664e80829514bf06881e10c7ed2c6e.svg) 3 3, auto; }
+.fwa-root, .fwa-root button, .fwa-root a { cursor: url(assets/60664e80829514bf06881e10c7ed2c6e.svg) 3 3, auto; }
 .fwa-station { transition: filter 0.35s ease, box-shadow 0.35s ease; }
 .fwa-station:hover, .fwa-station:focus-within { filter: brightness(1.35) saturate(1.15); box-shadow: 0 0 0 1px rgba(91, 155, 213, 0.75), 0 0 48px rgba(91, 155, 213, 0.45); }
+@keyframes fwaEggIn { from { opacity: 0; transform: scale(0.55) translateY(-6%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fwaEggOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.6) translateY(-6%); filter: blur(4px); } }
+@keyframes fwaEggBgIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fwaEggBgOut { from { opacity: 1; } to { opacity: 0; } }
+.fwa-door { cursor: inherit; border: 2px solid rgba(143, 220, 255, 0); border-radius: 46% 46% 0 0 / 22% 22% 0 0; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.fwa-door:hover, .fwa-door:focus-visible { border-color: rgba(143, 220, 255, 0.9); box-shadow: 0 0 28px rgba(91, 155, 213, 0.7), inset 0 0 30px rgba(91, 155, 213, 0.35); outline: none; }
+@media (prefers-reduced-motion: reduce) { .fwa-door { transition: none; } [aria-label^="驾驶舱彩蛋"], [aria-label^="驾驶舱彩蛋"] > div { animation: none !important; } }
 .fwa-room { cursor: inherit; transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
 .fwa-room:hover, .fwa-room:focus-visible { border-color: #9CC4EC !important; background: rgba(91, 155, 213, 0.18) !important; box-shadow: 0 0 32px rgba(91, 155, 213, 0.6), inset 0 0 24px rgba(91, 155, 213, 0.35); outline: none; }
 .fwa-room .fwa-room-tag { transition: transform 0.25s ease, background 0.25s ease; }
@@ -33,12 +36,24 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 .fwa-mark { transition: transform 0.25s ease; }
 .fwa-mark:hover, .fwa-mark:focus-visible { transform: scale(1.08); }
 .fwa-mark:focus-visible, .fwa-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-.fwa-outline { opacity: 0; transition: opacity 0.3s ease; filter: drop-shadow(0 0 8px rgba(143, 220, 255, 0.9)) drop-shadow(0 0 18px rgba(169, 139, 255, 0.45)); }
-.fwa-hit:hover ~ .fwa-outline, .fwa-hit:focus-visible ~ .fwa-outline, .fwa-zw:has(.fwa-mk:hover) .fwa-outline { opacity: 1; }
+.fwa-outline { opacity: 0; transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1); will-change: opacity; filter: drop-shadow(0 0 5px rgba(143, 220, 255, 0.85)) drop-shadow(0 0 12px rgba(169, 139, 255, 0.35)); }
+.fwa-outline path { pointer-events: visibleFill; vector-effect: non-scaling-stroke; stroke-width: 2.5px; shape-rendering: geometricPrecision; }
+.fwa-hit { pointer-events: none !important; }
+.fwa-zw:has(.fwa-outline path:hover) .fwa-outline, .fwa-hit:focus-visible ~ .fwa-outline, .fwa-zw:has(.fwa-mk:hover) .fwa-outline { opacity: 1; transition-duration: 0.25s; }
+.fwa-zw:has(.fwa-outline path:hover) .fwa-zone-label { background: rgba(26, 86, 176, 0.92); transform: scale(1.06); }
 .fwa-hit:focus-visible { outline: none; }
 .fwa-zw:has(.fwa-hit:hover) .fwa-zone-label, .fwa-zw:has(.fwa-hit:focus-visible) .fwa-zone-label, .fwa-mk:hover .fwa-zone-label { background: rgba(26, 86, 176, 0.92); transform: scale(1.06); }
 .fwa-zone-label { transition: transform 0.25s ease, background 0.25s ease; }
 @media (prefers-reduced-motion: reduce) { .fwa-outline, .fwa-zone-label { transition: none; } }
+.fwa-zw.is-locked .fwa-mk > span:first-child { filter: grayscale(1) brightness(0.6); }
+.fwa-zw.is-locked .fwa-ping { display: none; }
+.fwa-zw.is-locked .fwa-lock { display: inline-block !important; }
+.fwa-zw.is-locked .fwa-zone-label { color: rgba(228, 235, 243, 0.75); background: rgba(10, 19, 36, 0.78); }
+.fwa-zw.is-locked .fwa-outline { opacity: 0 !important; }
+.fwa-zw.is-target .fwa-outline { opacity: 1; animation: fwaTarget 1.8s ease-in-out infinite; }
+.fwa-zw.is-target .fwa-zone-label { background: rgba(26, 86, 176, 0.92); border-color: #8FDCFF; }
+@keyframes fwaTarget { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fwa-zw.is-target .fwa-outline { animation: none; opacity: 1; } }
 .fwa-ping-neon { background: conic-gradient(from 0deg, #8FDCFF, #5B9BD5, #A98BFF, #FFFFFF, #8FDCFF); -webkit-mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 2.5px), #000 calc(100% - 2px)); }
 @keyframes fwaPing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
 .fwa-ping { animation: fwaPing 1.8s ease-out infinite; }
@@ -66,7 +81,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <div ref="{{ viewRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" style="position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; background: #0F1A2E">
 <div style="position: absolute; left: 0; top: 50%; width: {{ stageW }}; height: {{ stageH }}; transform: {{ sceneTransform }}; transition: {{ sceneTransition }}">
 <div ref="{{ parallaxRef }}" style="position: absolute; inset: 0; transform: scale(1.04); transition: transform 0.5s ease-out">
-<img src="./assets/88866a3a02042bf88eca5d2c495a1c8b.jpg" alt="逐翼航盟 指挥舱内景" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none">
+<img src="assets/88866a3a02042bf88eca5d2c495a1c8b.jpg" alt="逐翼航盟 指挥舱内景" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none">
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: {{ cabinTint }}; transition: background 1.2s ease"></div>
 
 <div aria-hidden="true" style="position: absolute; pointer-events: none; overflow: hidden; left: 7.212%; top: 41.056%; width: 18.109%; height: 15.563%; clip-path: polygon(0.221% 0.0%, 100.0% 0.905%, 99.558% 74.661%, 0.0% 100.0%); background: radial-gradient(120% 120% at 30% 20%, rgba(26, 86, 176, 0.55), rgba(6, 14, 30, 0.92)); box-shadow: inset 0 0 18px rgba(91, 155, 213, 0.5)">
@@ -84,53 +99,54 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <div aria-hidden="true" style="position: absolute; pointer-events: none; overflow: hidden; left: 88.782%; top: 38.38%; width: 5.929%; height: 22.676%; clip-path: polygon(31.081% 0.0%, 100.0% 5.59%, 68.919% 100.0%, 0.0% 90.683%); background: radial-gradient(100% 100% at 50% 40%, rgba(26, 86, 176, 0.55), rgba(6, 14, 30, 0.94)); box-shadow: inset 0 0 18px rgba(91, 155, 213, 0.5); display: flex; align-items: center; justify-content: center">
 <svg width="46%" height="30%" viewBox="0 0 24 24" fill="none" stroke="#E4F2FF" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.archive.open }}" aria-label="{{ t.archive.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(0.000% 13.239%, 4.607% 15.845%, 6.010% 17.394%, 11.619% 20.423%, 12.740% 21.338%, 16.907% 23.592%, 17.628% 24.577%, 21.114% 26.197%, 21.114% 40.352%, 17.628% 40.282%, 16.627% 39.930%, 12.500% 39.789%, 11.418% 39.366%, 6.010% 39.085%, 4.207% 38.873%, 0.000% 38.239%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlarchive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="0,188 115,225 150,247 290,290 318,303 422,335 440,349 527,372 527,573 440,572 415,567 312,565 285,559 150,555 105,552 0,543" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlarchive)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.archive.open }}" style="position: absolute; left: 10.557%; top: 13.239%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<button class="fwa-door fwa-btn" onClick="{{ openEgg }}" aria-label="进入驾驶舱（彩蛋） Enter the cockpit" title="进入驾驶舱" style="position: absolute; left: 40.7%; top: 15.9%; width: 18.5%; height: 36.4%; padding: 0; background: none; font: inherit; z-index: 2"></button>
+<div class="fwa-zw {{ st.archive.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.archive.href }}" onClick="{{ st.archive.open }}" aria-label="{{ st.archive.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(0.000% 13.239%, 4.607% 15.845%, 6.010% 17.394%, 11.619% 20.423%, 12.740% 21.338%, 16.907% 23.592%, 17.628% 24.577%, 21.114% 26.197%, 21.114% 40.352%, 17.628% 40.282%, 16.627% 39.930%, 12.500% 39.789%, 11.418% 39.366%, 6.010% 39.085%, 4.207% 38.873%, 0.000% 38.239%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.archive.open }}"><defs><linearGradient id="fwaOlarchive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><a href="{{ st.archive.href }}"><path d="M0.0,218.0 Q0.0,188.0 28.6,197.2 L95.3,218.7 Q115.0,225.0 132.5,236.0 L132.5,236.0 Q150.0,247.0 169.8,253.1 L275.2,285.5 Q290.0,290.0 304.0,296.5 L304.0,296.5 Q318.0,303.0 332.8,307.5 L411.1,331.6 Q422.0,335.0 431.0,342.0 L431.0,342.0 Q440.0,349.0 451.0,351.9 L498.0,364.3 Q527.0,372.0 527.0,402.0 L527.0,543.0 Q527.0,573.0 497.0,572.7 L452.7,572.1 Q440.0,572.0 427.5,569.5 L427.5,569.5 Q415.0,567.0 402.3,566.8 L325.8,565.3 Q312.0,565.0 298.5,562.0 L298.5,562.0 Q285.0,559.0 271.2,558.6 L172.5,555.7 Q150.0,555.0 127.5,553.5 L127.5,553.5 Q105.0,552.0 82.5,550.1 L29.9,545.6 Q0.0,543.0 0.0,513.0 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlarchive)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></a></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.archive.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.archive.open }}" style="text-decoration: none; position: absolute; left: 10.557%; top: 13.239%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.archive.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.archive.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.archive.name }}</span>
+</a>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.studio.open }}" aria-label="{{ t.studio.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(6.891% 40.704%, 25.481% 40.704%, 25.481% 54.577%, 29.247% 54.930%, 30.449% 50.000%, 32.051% 49.789%, 35.457% 51.056%, 35.337% 59.859%, 33.654% 68.662%, 32.252% 78.521%, 33.854% 88.732%, 33.253% 90.493%, 24.840% 95.423%, 15.625% 92.958%, 16.827% 88.380%, 22.436% 83.451%, 20.833% 78.873%, 17.027% 70.775%, 13.221% 67.606%, 1.603% 67.606%, 1.122% 64.437%, 2.404% 61.620%, 7.131% 57.746%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlstudio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="172,578 636,578 636,775 730,780 760,710 800,707 885,725 882,850 840,975 805,1115 845,1260 830,1285 620,1355 390,1320 420,1255 560,1185 520,1120 425,1005 330,960 40,960 28,915 60,875 178,820" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlstudio)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.studio.open }}" style="position: absolute; left: 18.289%; top: 40.704%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<div class="fwa-zw {{ st.studio.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.studio.href }}" onClick="{{ st.studio.open }}" aria-label="{{ st.studio.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(6.891% 40.704%, 25.481% 40.704%, 25.481% 54.577%, 29.247% 54.930%, 30.449% 50.000%, 32.051% 49.789%, 35.457% 51.056%, 35.337% 59.859%, 33.654% 68.662%, 32.252% 78.521%, 33.854% 88.732%, 33.253% 90.493%, 24.840% 95.423%, 15.625% 92.958%, 16.827% 88.380%, 22.436% 83.451%, 20.833% 78.873%, 17.027% 70.775%, 13.221% 67.606%, 1.603% 67.606%, 1.122% 64.437%, 2.404% 61.620%, 7.131% 57.746%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.studio.open }}"><defs><linearGradient id="fwaOlstudio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><a href="{{ st.studio.href }}"><path d="M172.7,608.0 Q172.0,578.0 202.0,578.0 L606.0,578.0 Q636.0,578.0 636.0,608.0 L636.0,745.0 Q636.0,775.0 666.0,776.6 L700.0,778.4 Q730.0,780.0 741.8,752.4 L752.1,728.4 Q760.0,710.0 780.0,708.5 L780.0,708.5 Q800.0,707.0 819.6,711.2 L855.7,718.8 Q885.0,725.0 884.3,755.0 L882.7,820.0 Q882.0,850.0 872.4,878.4 L849.6,946.6 Q840.0,975.0 832.7,1004.1 L812.3,1085.9 Q805.0,1115.0 813.0,1143.9 L841.1,1245.9 Q845.0,1260.0 837.5,1272.5 L837.5,1272.5 Q830.0,1285.0 816.2,1289.6 L648.5,1345.5 Q620.0,1355.0 590.3,1350.5 L419.7,1324.5 Q390.0,1320.0 402.6,1292.8 L407.4,1282.2 Q420.0,1255.0 446.8,1241.6 L533.2,1198.4 Q560.0,1185.0 544.3,1159.5 L535.7,1145.5 Q520.0,1120.0 500.9,1096.9 L444.1,1028.1 Q425.0,1005.0 397.9,992.2 L357.1,972.8 Q330.0,960.0 300.0,960.0 L63.3,960.0 Q40.0,960.0 34.0,937.5 L34.0,937.5 Q28.0,915.0 42.5,896.8 L44.0,895.0 Q60.0,875.0 83.2,864.2 L150.8,832.7 Q178.0,820.0 177.3,790.0 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlstudio)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></a></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.studio.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.studio.open }}" style="text-decoration: none; position: absolute; left: 18.289%; top: 40.704%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.studio.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.studio.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.studio.name }}</span>
+</a>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.hud.open }}" aria-label="{{ t.hud.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(37.059% 52.606%, 62.901% 52.606%, 64.704% 56.690%, 65.625% 65.141%, 65.625% 78.521%, 64.103% 79.577%, 35.256% 79.577%, 34.375% 78.169%, 34.455% 63.732%, 35.256% 58.803%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlhud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="925,747 1570,747 1615,805 1638,925 1638,1115 1600,1130 880,1130 858,1110 860,905 880,835" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlhud)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.hud.open }}" style="position: absolute; left: 50.000%; top: 52.606%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<div class="fwa-zw {{ st.hud.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.hud.href }}" onClick="{{ st.hud.open }}" aria-label="{{ st.hud.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(37.059% 52.606%, 62.901% 52.606%, 64.704% 56.690%, 65.625% 65.141%, 65.625% 78.521%, 64.103% 79.577%, 35.256% 79.577%, 34.375% 78.169%, 34.455% 63.732%, 35.256% 58.803%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.hud.open }}"><defs><linearGradient id="fwaOlhud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><path d="M911.3,773.7 Q925.0,747.0 955.0,747.0 L1540.0,747.0 Q1570.0,747.0 1588.4,770.7 L1596.6,781.3 Q1615.0,805.0 1620.6,834.5 L1632.4,895.5 Q1638.0,925.0 1638.0,955.0 L1638.0,1094.6 Q1638.0,1115.0 1619.0,1122.5 L1619.0,1122.5 Q1600.0,1130.0 1579.6,1130.0 L894.9,1130.0 Q880.0,1130.0 869.0,1120.0 L869.0,1120.0 Q858.0,1110.0 858.1,1095.1 L859.7,935.0 Q860.0,905.0 868.2,876.2 L871.8,863.8 Q880.0,835.0 893.7,808.3 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlhud)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.hud.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.hud.open }}" style="text-decoration: none; position: absolute; left: 50.000%; top: 52.606%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.hud.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.hud.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.hud.name }}</span>
+</a>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.cert.open }}" aria-label="{{ t.cert.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(61.699% 31.338%, 74.519% 31.338%, 74.519% 45.282%, 61.699% 45.282%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlcert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="1540,445 1860,445 1860,643 1540,643" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlcert)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.cert.open }}" style="position: absolute; left: 68.109%; top: 31.338%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<div class="fwa-zw {{ st.cert.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.cert.href }}" onClick="{{ st.cert.open }}" aria-label="{{ st.cert.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(61.699% 31.338%, 74.519% 31.338%, 74.519% 45.282%, 61.699% 45.282%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.cert.open }}"><defs><linearGradient id="fwaOlcert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><a href="{{ st.cert.href }}"><path d="M1540.0,475.0 Q1540.0,445.0 1570.0,445.0 L1830.0,445.0 Q1860.0,445.0 1860.0,475.0 L1860.0,613.0 Q1860.0,643.0 1830.0,643.0 L1570.0,643.0 Q1540.0,643.0 1540.0,613.0 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlcert)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></a></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.cert.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.cert.open }}" style="text-decoration: none; position: absolute; left: 68.109%; top: 31.338%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.cert.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.cert.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.cert.name }}</span>
+</a>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.ranks.open }}" aria-label="{{ t.ranks.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(76.723% 30.634%, 85.737% 29.648%, 85.857% 81.338%, 76.603% 79.225%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlranks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="1915,435 2140,421 2143,1155 1912,1125" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlranks)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.ranks.open }}" style="position: absolute; left: 81.230%; top: 29.648%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<div class="fwa-zw {{ st.ranks.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.ranks.href }}" onClick="{{ st.ranks.open }}" aria-label="{{ st.ranks.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(76.723% 30.634%, 85.737% 29.648%, 85.857% 81.338%, 76.603% 79.225%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.ranks.open }}"><defs><linearGradient id="fwaOlranks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><a href="{{ st.ranks.href }}"><path d="M1914.9,465.0 Q1915.0,435.0 1944.9,433.1 L2110.1,422.9 Q2140.0,421.0 2140.1,451.0 L2142.9,1125.0 Q2143.0,1155.0 2113.2,1151.1 L1941.8,1128.9 Q1912.0,1125.0 1912.1,1095.0 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlranks)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></a></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.ranks.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.ranks.open }}" style="text-decoration: none; position: absolute; left: 81.230%; top: 29.648%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.ranks.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.ranks.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.ranks.name }}</span>
+</a>
 </div>
-<div class="fwa-zw" style="position: absolute; inset: 0; pointer-events: none">
-<button class="fwa-hit fwa-btn" onClick="{{ st.about.open }}" aria-label="{{ t.about.name }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(90.625% 36.268%, 91.346% 35.000%, 95.753% 33.662%, 96.875% 35.000%, 96.354% 94.718%, 97.756% 95.423%, 98.357% 98.944%, 90.144% 99.648%, 86.619% 94.577%, 89.744% 91.901%, 88.341% 62.676%, 88.622% 58.803%); pointer-events: auto; font: inherit"></button>
-<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><defs><linearGradient id="fwaOlabout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><polygon points="2262,515 2280,497 2390,478 2418,497 2405,1345 2440,1355 2455,1405 2250,1415 2162,1343 2240,1305 2205,890 2212,835" fill="rgba(143, 220, 255, 0.10)" stroke="url(#fwaOlabout)" stroke-width="4" stroke-linejoin="round"></polygon></svg>
-<button class="fwa-mk fwa-btn" tabindex="-1" aria-hidden="true" onClick="{{ st.about.open }}" style="position: absolute; left: 92.488%; top: 33.662%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
+<div class="fwa-zw {{ st.about.cls }}" style="position: absolute; inset: 0; pointer-events: none">
+<a class="fwa-hit fwa-btn" href="{{ st.about.href }}" onClick="{{ st.about.open }}" aria-label="{{ st.about.aria }}" style="position: absolute; inset: 0; padding: 0; border: none; background: rgba(91, 155, 213, 0); clip-path: polygon(90.625% 36.268%, 91.346% 35.000%, 95.753% 33.662%, 96.875% 35.000%, 96.354% 94.718%, 97.756% 95.423%, 98.357% 98.944%, 90.144% 99.648%, 86.619% 94.577%, 89.744% 91.901%, 88.341% 62.676%, 88.622% 58.803%); pointer-events: auto; font: inherit"></a>
+<svg class="fwa-outline" aria-hidden="true" viewBox="0 0 2496 1420" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible" onClick="{{ st.about.open }}"><defs><linearGradient id="fwaOlabout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.35" stop-color="#8FDCFF"></stop><stop offset="0.7" stop-color="#5B9BD5"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient></defs><a href="{{ st.about.href }}"><path d="M2260.0,527.6 Q2262.0,515.0 2271.0,506.0 L2271.0,506.0 Q2280.0,497.0 2292.5,494.8 L2373.3,480.9 Q2390.0,478.0 2404.0,487.5 L2404.0,487.5 Q2418.0,497.0 2417.7,513.9 L2405.3,1326.8 Q2405.0,1345.0 2422.5,1350.0 L2422.5,1350.0 Q2440.0,1355.0 2445.2,1372.4 L2447.5,1380.0 Q2455.0,1405.0 2428.9,1406.3 L2280.0,1413.5 Q2250.0,1415.0 2226.8,1396.0 L2185.2,1362.0 Q2162.0,1343.0 2189.0,1329.9 L2213.0,1318.1 Q2240.0,1305.0 2237.5,1275.1 L2207.3,917.6 Q2205.0,890.0 2208.5,862.5 L2208.5,862.5 Q2212.0,835.0 2216.3,807.6 Z" fill="rgba(143, 220, 255, 0.06)" stroke="url(#fwaOlabout)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></a></svg>
+<a class="fwa-mk fwa-btn" href="{{ st.about.href }}" tabindex="-1" aria-hidden="true" onClick="{{ st.about.open }}" style="text-decoration: none; position: absolute; left: 92.488%; top: 33.662%; transform: translate(-50%, -50%); padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
 <span style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{ st.about.dot }}; box-shadow: 0 0 10px rgba(143, 220, 255, 0.95), 0 0 22px rgba(169, 139, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.8)"><span class="fwa-ping fwa-ping-neon" style="position: absolute; inset: 0; border-radius: 50%"></span></span>
-<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap">{{ t.about.name }}</span>
-</button>
+<span class="fwa-zone-label" style="padding: 6px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.82); border: 1px solid rgba(200, 208, 217, 0.4); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap"><span class="fwa-lock" aria-hidden="true" style="display: none; margin-right: 6px; vertical-align: -1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>{{ t.about.name }}</span>
+</a>
 </div>
 </div>
 </div>
@@ -159,22 +175,28 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 16, 31, 0.82) 0%, rgba(8, 16, 31, 0.55) 30%, rgba(8, 16, 31, 0) 55%); pointer-events: none"></div>
 </sc-if>
 <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ true }}">
-<div style="position: absolute; left: clamp(16px, 4vw, 64px); top: 104px; max-width: min(560px, calc(100% - 32px)); pointer-events: none">
+<div style="position: absolute; left: clamp(16px, 4vw, 64px); top: 104px; max-width: min(760px, calc(100% - 32px)); pointer-events: none">
 <p class="fwa-rise" style="margin: 0 0 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; color: #8FDCFF">{{ t.welcome }}</p>
-<h1 style="margin: 0; font-family: 'FlyWingAeroCN', 'Noto Sans SC', sans-serif; font-size: clamp(36px, 5.2vw, 72px); font-weight: 900; font-style: italic; letter-spacing: 0.12em; line-height: 1.1; color: #FFFFFF; text-shadow: 0 2px 24px rgba(4, 14, 38, 0.6), 0 0 28px rgba(111, 211, 255, 0.35)">{{ t.title }}</h1>
+<h1 style="margin: 0; font-family: 'FlyWingAeroCN', 'Noto Sans SC', sans-serif; font-size: clamp(28px, 4.4vw, 64px); font-weight: 900; font-style: italic; letter-spacing: 0.12em; line-height: 1.1; white-space: nowrap; color: #FFFFFF; text-shadow: 0 2px 24px rgba(4, 14, 38, 0.6), 0 0 28px rgba(111, 211, 255, 0.35)">{{ t.title }}</h1>
 <p style="margin: 16px 0 0; font-size: clamp(15px, 1.4vw, 18px); font-weight: 500; line-height: 1.6; color: #D6ECFF">{{ t.subtitle }}</p>
 <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: rgba(214, 236, 255, 0.9)">{{ t.promise }}</p>
 <p style="margin: 22px 0 0; display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.06em; color: #8FDCFF">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FDCFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"></path></svg>
 {{ t.hint }}</p>
+<button class="fwa-btn" onClick="{{ closeIntro }}" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.5); background: rgba(15, 26, 46, 0.7); color: #E4EBF3; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; pointer-events: auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>{{ t.close }}</button>
 </div>
 </sc-if>
 
 <div style="position: absolute; right: clamp(16px, 3vw, 40px); bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<button class="fwa-btn" onClick="{{ openMap }}" aria-label="{{ t.openMap }}" style="position: relative; width: 220px; height: 64px; padding: 0; border-radius: 12px; border: 1px solid rgba(200, 208, 217, 0.4); background: rgba(15, 26, 46, 0.8); overflow: hidden">
-<span aria-hidden="true" style="position: absolute; left: 10px; right: 10px; top: 50%; height: 18px; margin-top: -9px; border-radius: 4px 9px 9px 4px; background: rgba(200, 208, 217, 0.18); border: 1px solid rgba(200, 208, 217, 0.45)"></span>
-<span aria-hidden="true" style="position: absolute; top: 8px; bottom: 8px; left: {{ miniLeft }}; width: {{ miniWidth }}; border-radius: 4px; border: 1.5px solid #9CC4EC; background: rgba(91, 155, 213, 0.22)"></span>
-<span style="position: absolute; left: 10px; bottom: 3px; font-size: 10px; letter-spacing: 0.12em; color: #C8D0D9">{{ t.minimap }}</span>
+<button class="fwa-btn" onClick="{{ openMap }}" aria-label="{{ t.openMap }}" style="position: relative; width: 240px; padding: 8px 10px 7px; border-radius: 14px; border: none; background: none; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF; font: inherit">
+<span style="position: relative; display: block; width: 100%; aspect-ratio: 2640 / 1265">
+<span aria-hidden="true" style="position: absolute; left: 6%; right: 6%; top: 18%; bottom: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(91, 155, 213, 0.5), rgba(91, 155, 213, 0.18) 60%, rgba(91, 155, 213, 0)); filter: blur(10px); pointer-events: none"></span>
+<img src="assets/719cdc44d8be43b00d44bb41e3d9b70d.webp" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 0 6px rgba(143, 220, 255, 0.55))">
+<span aria-hidden="true" style="position: absolute; left: {{ mini.l }}; top: {{ mini.t }}; width: {{ mini.w }}; height: {{ mini.h }}; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #FFFFFF; background: rgba(143, 220, 255, 0.2); box-shadow: 0 0 10px rgba(143, 220, 255, 0.9)"></span>
+<span style="position: absolute; left: 2px; top: 0; font-size: 11px; letter-spacing: 0.12em; color: #C8D0D9; text-shadow: 0 1px 6px rgba(8, 16, 31, 0.9)">{{ t.minimap }}</span>
+<span style="position: absolute; right: 2px; bottom: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8FDCFF; text-shadow: 0 1px 6px rgba(8, 16, 31, 0.9)">{{ mini.name }}</span>
+</span>
+
 </button>
 </div>
 
@@ -199,14 +221,44 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </aside>
 </sc-if>
 
+<sc-if value="{{ guideOn }}" hint-placeholder-val="{{ false }}">
+<div class="fwa-rise" role="region" aria-label="{{ g.eyebrow }}" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 15; width: min(440px, calc(100% - 32px)); box-sizing: border-box; padding: 18px 20px 16px; border-radius: 18px; background: rgba(15, 26, 46, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(143, 220, 255, 0.55); box-shadow: 0 0 28px rgba(91, 155, 213, 0.35)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: #8FDCFF">{{ g.eyebrow }}</span>
+<span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #E4EBF3; font-variant-numeric: tabular-nums">{{ guideCount }}</span>
+</div>
+<div aria-hidden="true" style="margin-top: 10px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ guideDots }}" as="dot" hint-placeholder-count="6">
+<span style="height: 4px; border-radius: 2px; background: {{ dot.bg }}; box-shadow: {{ dot.glow }}"></span>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 18px; font-weight: 900; font-style: italic; letter-spacing: 0.06em">{{ guideTitle }}</p>
+<p role="status" style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #D6ECFF">{{ guideText }}</p>
+<div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<button class="fwa-btn" onClick="{{ skipGuide }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: none; color: #C8D0D9; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px">{{ g.skip }}</button>
+<button class="fwa-btn" onClick="{{ focusTarget }}" style="min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.55); background: linear-gradient(120deg, #1A56B0 0%, #2E6EC4 55%, #5B9BD5 100%); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.06em">{{ g.locate }}</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
 <div class="fwa-rise" role="status" style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 20px; border-radius: 999px; background: rgba(15, 26, 46, 0.85); border: 1px solid rgba(91, 155, 213, 0.7); box-shadow: 0 0 28px rgba(91, 155, 213, 0.35); display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-align: center">
 <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #9CC4EC; box-shadow: 0 0 10px #9CC4EC; flex: none"></span>{{ toastText }}</div>
 </sc-if>
 
+<sc-if value="{{ eggOn }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="驾驶舱彩蛋 Cockpit easter egg" onClick="{{ closeEgg }}" style="animation: {{ eggBack }}; position: absolute; inset: 0; z-index: 30; background: rgba(3, 8, 20, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div onClick="{{ stopEgg }}" style="animation: {{ eggAnim }}; transform-origin: 50% 40%; position: relative; width: min(1100px, 100%); border-radius: 18px; overflow: hidden; border: 1px solid rgba(143, 220, 255, 0.6); box-shadow: 0 0 48px rgba(91, 155, 213, 0.5)">
+<video ref="{{ eggRef }}" src="assets/8092310cf814422facf08ca7a6cdf4b9.mp4" poster="assets/9f0dc534d60dbaafadb17e2114a6784d.jpg" playsinline="" controls="" onEnded="{{ closeEgg }}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000"></video>
+<span style="position: absolute; left: 16px; top: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(15, 26, 46, 0.8); border: 1px solid rgba(143, 220, 255, 0.6); font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: #8FDCFF; pointer-events: none">COCKPIT · 彩蛋</span>
+<button class="fwa-btn" onClick="{{ closeEgg }}" aria-label="{{ t.close }}" style="position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(200, 208, 217, 0.5); background: rgba(15, 26, 46, 0.8); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ mapOpen }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{ t.mapTitle }}" style="position: absolute; inset: 0; background: rgba(5, 10, 21, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; z-index: 20">
-<div class="fwa-rise" style="width: min(1000px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: clamp(20px, 3vw, 36px); border-radius: 22px; background: rgba(15, 26, 46, 0.92); border: 1px solid rgba(200, 208, 217, 0.35)">
+<div class="fwa-rise" style="width: min(1600px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: clamp(20px, 3vw, 36px); border-radius: 22px; background: rgba(15, 26, 46, 0.92); border: 1px solid rgba(200, 208, 217, 0.35)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div>
 <p style="margin: 0; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #9CC4EC">CABIN MAP</p>
@@ -215,9 +267,10 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </div>
 <button class="fwa-btn" onClick="{{ closeMap }}" aria-label="{{ t.close }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(200, 208, 217, 0.4); background: none; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8D0D9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
-<div style="position: relative; margin-top: 12px; overflow-x: auto; padding-bottom: 8px">
-<div style="position: relative; min-width: 720px; aspect-ratio: 2640 / 1265">
-<img src="./assets/e39c25c3cccc61f42ed58881dbf1d888.jpg" alt="{{ t.mapAlt }}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 100%)">
+<div style="position: relative; margin-top: 4px; padding: 12px 0 64px">
+<div style="position: relative; width: min(100%, calc((100vh - 250px) * 2.087)); margin: 0 auto; aspect-ratio: 2640 / 1265">
+<span aria-hidden="true" style="position: absolute; left: -4%; right: -4%; top: -6%; bottom: -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(156, 196, 236, 0.42), rgba(91, 155, 213, 0.2) 55%, rgba(91, 155, 213, 0) 100%); pointer-events: none"></span>
+<img src="assets/719cdc44d8be43b00d44bb41e3d9b70d.webp" alt="{{ t.mapAlt }}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; object-fit: contain; filter: drop-shadow(0 0 14px rgba(143, 220, 255, 0.45))">
 <sc-for list="{{ zones }}" as="zone" hint-placeholder-count="6">
 <button class="fwa-room fwa-btn" onClick="{{ zone.go }}" aria-label="{{ zone.label }}" style="position: absolute; left: {{ zone.l }}; top: {{ zone.t }}; width: {{ zone.w }}; height: {{ zone.h }}; padding: 0; border-radius: 10px; border: 2px solid {{ zone.border }}; background: {{ zone.bg }}; color: #FFFFFF; font: inherit">
 <sc-if value="{{ zone.here }}" hint-placeholder-val="{{ false }}">
@@ -239,7 +292,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <sc-if value="{{ introOn }}" hint-placeholder-val="{{ true }}">
 <div aria-label="逐翼航盟 加载中" style="position: absolute; inset: 0; z-index: 40; overflow: hidden; background: #06132E; color: #FFFFFF; font-family: 'Montserrat', 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; opacity: {{ introOpacity }}; transition: opacity 0.9s ease">
 
-<video ref="{{ introVideoRef }}" src="./assets/8092310cf814422facf08ca7a6cdf4b9.mp4" poster="./assets/9f0dc534d60dbaafadb17e2114a6784d.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video ref="{{ introVideoRef }}" src="assets/8092310cf814422facf08ca7a6cdf4b9.mp4" poster="assets/9f0dc534d60dbaafadb17e2114a6784d.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 14, 38, 0.82) 0%, rgba(6, 19, 46, 0.35) 34%, rgba(6, 19, 46, 0.05) 52%, rgba(4, 12, 32, 0.55) 70%, rgba(3, 10, 28, 0.9) 100%)"></div>
 
 <header style="position: absolute; top: 0; left: 0; right: 0; height: 96px; box-sizing: border-box; padding: 0 56px; display: flex; align-items: center; justify-content: space-between">
@@ -530,9 +583,36 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"durationSec":{"editor":"range","default":5,"min":2,"max":12,"step":0.5,"unit":"s"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"newbieGuide":{"editor":"boolean","default":true},"replayGuide":{"editor":"boolean","default":false},"durationSec":{"editor":"range","default":5,"min":2,"max":12,"step":0.5,"unit":"s"},"$preview":{"width":1440,"height":900}}'>
 var FWA_RATIO = 1.7577;
-var FWA_PAGES = { archive: 'Gallery.dc.html', studio: 'Studio.dc.html', cert: 'Certification.dc.html', ranks: 'Rankings.dc.html', about: 'About.dc.html' };
+var FWA_GUIDE = ['hud', 'archive', 'studio', 'cert', 'ranks', 'about'];
+var FWA_GUIDE_TXT = {
+  zh: {
+    eyebrow: '新手引导 · NEWBIE GUIDE', skip: '跳过引导', locate: '定位目标', lockedShort: '未解锁',
+    locked: '完成当前任务，即可解锁这个舱段', stepDone: '任务完成 · 已解锁「{name}」', done: '新手引导完成 · 全部舱段已解锁',
+    steps: [
+      { title: '任务 1 · 启动导航', text: '点击中央的「导航主屏」，打开网站地图，看清全站页面。' },
+      { title: '任务 2 · 参观作品机库', text: '左侧墙面的照片框就是「作品库」，点击进去看看。' },
+      { title: '任务 3 · 进入修图舱', text: '点击工作台，了解浏览器里的「修图工坊」。' },
+      { title: '任务 4 · 前往任务控制室', text: '墙上的屏幕是「摄影师认证」的入口。' },
+      { title: '任务 5 · 查看社区榜单', text: '右侧的竖屏记录着每个月的「社区榜单」。' },
+      { title: '任务 6 · 简报室报到', text: '最后，在信息终端认识「关于我们」。' }
+    ]
+  },
+  en: {
+    eyebrow: 'NEWBIE GUIDE · 新手引导', skip: 'Skip guide', locate: 'Show me', lockedShort: 'Locked',
+    locked: 'Finish your current mission to unlock this zone', stepDone: 'Mission complete · {name} unlocked', done: 'Training complete · Every zone unlocked',
+    steps: [
+      { title: 'Mission 1 · Power up navigation', text: 'Click the Navigator HUD in the centre to open the sitemap of every page.' },
+      { title: 'Mission 2 · Visit the Gallery Hangar', text: 'The photo frames on the left wall are the Gallery. Take a look.' },
+      { title: 'Mission 3 · Enter the Editing Bay', text: 'Click the workstation to discover Edit Studio in your browser.' },
+      { title: 'Mission 4 · Head to Mission Control', text: 'The wall screen is the gateway to photographer Certification.' },
+      { title: 'Mission 5 · Check the Rankings', text: 'The tall display on the right keeps the monthly community Rankings.' },
+      { title: 'Mission 6 · Report to the Briefing Room', text: 'Finally, meet the Alliance at the info kiosk.' }
+    ]
+  }
+};
+var FWA_PAGES = { hud: 'Sitemap.dc.html', archive: 'Gallery.dc.html', studio: 'Studio.dc.html', cert: 'Certification.dc.html', ranks: 'Rankings.dc.html', about: 'About.dc.html' };
 var FWA_ROOMS = { about: [9.34, 36.77, 12.72, 21.54], archive: [23.26, 36.77, 12.2, 21.54], studio: [36.66, 36.77, 12.68, 21.54], ranks: [50.54, 36.77, 13.32, 21.54], cert: [65.06, 36.77, 13.6, 21.54], hud: [79.66, 36.77, 9.68, 21.54] };
 var FWA_STATIONS = { archive: 0.1062, studio: 0.2023, hud: 0.5028, cert: 0.6811, ranks: 0.8123, about: 0.9305 };
 var FWA_COPY = {
@@ -553,7 +633,7 @@ var FWA_COPY = {
     explored: '已探索',
     toastWelcome: '欢迎登机，机舱系统已激活。',
     toastUnlock: '全舱解锁 · 你已探索全部舱段',
-    hud: { name: '导航主屏', zone: '驾驶舱 · 首页与导航', title: '逐翼而行 共览天穹', desc: '全站导航尽在一屏：作品库、修图工坊、摄影师认证与社区榜单，选择舱段即可启程。', cta: '打开舱位图' },
+    hud: { name: '导航主屏', zone: '驾驶舱 · 网站地图', title: '网站地图', desc: '全站页面一览：每个栏目、舱段和帮助页面如何连接，一张图看清，点击即可直达。', cta: '打开网站地图' },
     archive: { name: '作品库', zone: '作品机库 · 作品库', title: '万帧光影 尽在天穹档案', desc: '覆盖民航、通航、航展、机场、航天发射五大题材，每件作品均经双人人工审核，保障社区内容纯度。', cta: '进入作品库', chips: ['民航客机', '通用航空', '航展现场', '机场日常', '航天发射'] },
     studio: { name: '修图工坊', zone: '修图舱 · 修图工坊', title: '云端修图 一站式创作闭环', desc: '浏览器内即可完成调色、裁切、光影调整，搭配专属航天主题水印模板，从拍摄到投稿全流程畅通。', cta: '进入修图工坊' },
     cert: { name: '摄影师认证', zone: '任务控制室 · 摄影师认证', title: '认证加冕 榜单见证热爱', desc: '官方摄影师认证通道，让每一份坚持与热爱都被看见。Space 专区专属原创保护水印，配套二审申诉机制，守护你的作品权益。', cta: '申请认证' },
@@ -585,7 +665,7 @@ var FWA_COPY = {
     explored: 'Explored',
     toastWelcome: 'Welcome aboard. Your cabin is now active.',
     toastUnlock: 'Cabin fully unlocked · You have explored every zone',
-    hud: { name: 'Navigator HUD', zone: 'COMMAND DECK · HOME', title: 'Where wings meet vision', desc: 'The whole site on one screen: the gallery, Edit Studio, certification and community rankings. Pick a zone to take off.', cta: 'Open cabin map' },
+    hud: { name: 'Navigator HUD', zone: 'COMMAND DECK · SITEMAP', title: 'Sitemap', desc: 'Every page on one map: how each section, station and help page connects. Click any to go straight there.', cta: 'Open sitemap' },
     archive: { name: 'Gallery', zone: 'GALLERY HANGAR · GALLERY', title: 'Every frame, archived in the sky', desc: 'Airliners, general aviation, airshows, airport life and space launches. Every photo passes a two-person manual review to keep the community clean.', cta: 'Enter the gallery', chips: ['Airliners', 'General aviation', 'Airshows', 'Airport life', 'Space launches'] },
     studio: { name: 'Edit Studio', zone: 'EDITING BAY · EDIT STUDIO', title: 'Edit in the cloud, shot to submission', desc: 'Colour-grade, crop and adjust light right in your browser, with space-themed watermark templates, so you go from shooting to submitting in one flow.', cta: 'Enter Edit Studio' },
     cert: { name: 'Certification', zone: 'MISSION CONTROL · CERTIFICATION', title: 'Earn your wings', desc: 'An official photographer certification track, so every bit of dedication gets seen. Space-section works carry an original-work watermark, backed by a second-review appeal process.', cta: 'Apply for certification' },
@@ -607,8 +687,17 @@ class Component extends DCLogic {
     let seen = false;
     try { seen = typeof window !== 'undefined' && window.sessionStorage && window.sessionStorage.getItem('fwaIntroSeen') === '1'; } catch (e) { seen = false; }
     const intro = (props.playIntro ?? true) && !seen;
+    let guide = 0;
+    try { const gv = typeof window !== 'undefined' && window.localStorage ? window.localStorage.getItem('fwaGuideStep') : null; if (gv !== null && gv !== false) guide = Math.max(0, Math.min(6, parseInt(gv, 10) || 0)); } catch (e) { guide = 0; }
+    if (props.replayGuide) guide = 0;
+    if (props.newbieGuide === false) guide = 6;
+    this.initialGuide = guide;
+    this.saveGuide = (n) => { try { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem('fwaGuideStep', String(n)); } catch (e) {} };
+    this.isLocked = (k) => this.state.guide < 6 && FWA_GUIDE.indexOf(k) > this.state.guide;
+    this.skipGuide = () => { this.saveGuide(6); this.setState({ guide: 6, toast: 'guideDone' }); this.showToast(); };
+    this.focusTarget = () => { const k = FWA_GUIDE[this.state.guide]; if (k) this.setState({ pan: this.clamp(FWA_STATIONS[k] * this.stageW() - this.state.vw * 0.5) }); };
     this.ctaMap = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ mapOpen: true }); };
-    this.state = { lang: 'zh', pan: 0, vw: 1440, vh: 900, dragging: false, sel: null, visited: {}, mapOpen: false, toast: null, phase: intro ? 'loading' : 'cabin', progress: 0, dec: 1, typed: 9 };
+    this.state = { lang: 'zh', guide: this.initialGuide, pan: 0, vw: 1440, vh: 900, dragging: false, sel: null, visited: {}, mapOpen: false, toast: null, phase: intro ? 'loading' : 'cabin', progress: 0, dec: 1, typed: 9 };
     this.tag = '逐翼而行 共览天穹';
     this.introVideo = null;
     this.introVideoRef = (el) => {
@@ -650,14 +739,24 @@ class Component extends DCLogic {
     this.openMap = () => this.setState({ mapOpen: true });
     this.closeMap = () => this.setState({ mapOpen: false });
     this.closeSel = () => this.setState({ sel: null });
-    this.openStation = (key) => {
-      if (this.moved) return;
-      if (key === 'hud' && this.state.sel === 'hud') { this.setState({ mapOpen: true }); return; }
+    this.egg = null;
+    this.eggRef = (el) => { this.egg = el; if (el && this.state.egg) { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } };
+    this.openEgg = (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.moved) return; clearTimeout(this.eggT); this.setState({ egg: true, eggOut: false }); };
+    this.closeEgg = () => { if (!this.state.egg || this.state.eggOut) return; if (this.egg) this.egg.pause(); clearTimeout(this.eggT); this.setState({ eggOut: true }); this.eggT = setTimeout(() => this.setState({ egg: false, eggOut: false }), this.reduced() ? 0 : 260); };
+    this.stopEgg = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+    this.openStation = (key, e) => {
+      const halt = () => { if (e && e.preventDefault) e.preventDefault(); };
+      if (this.moved) { halt(); return; }
+      if (this.isLocked(key)) { halt(); this.setState({ toast: 'locked', mapOpen: false }); this.showToast(); return; }
       const visited = Object.assign({}, this.state.visited); visited[key] = true;
       const all = Object.keys(FWA_STATIONS).every((k) => visited[k]);
       const unlockNow = all && !this.state.unlocked;
-      this.setState({ sel: key, visited, mapOpen: false, pan: this.clamp(FWA_STATIONS[key] * this.stageW() - this.state.vw * 0.62), unlocked: all, toast: unlockNow ? 'unlock' : this.state.toast });
-      if (unlockNow) this.showToast();
+      let guide = this.state.guide;
+      let gToast = null;
+      if (guide < 6 && FWA_GUIDE[guide] === key) { guide += 1; this.saveGuide(guide); gToast = guide >= 6 ? 'guideDone' : 'step'; }
+      const toast = gToast === 'guideDone' ? 'guideDone' : (unlockNow ? 'unlock' : (gToast || this.state.toast));
+      this.setState({ sel: key, visited, guide, mapOpen: false, pan: this.clamp(FWA_STATIONS[key] * this.stageW() - this.state.vw * 0.62), unlocked: all, toast });
+      if (unlockNow || gToast) this.showToast();
     };
   }
   reduced() { return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -824,17 +923,20 @@ class Component extends DCLogic {
     const t = FWA_COPY[s.lang];
     const keys = Object.keys(FWA_STATIONS);
     const st = {};
-    keys.forEach((k) => { st[k] = { open: () => this.openStation(k), dot: s.visited[k] ? 'radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E4F6FF 45%, #8FDCFF 100%)' : 'linear-gradient(135deg, #FFFFFF 0%, #8FDCFF 30%, #5B9BD5 62%, #A98BFF 100%)' }; });
+    const g = FWA_GUIDE_TXT[s.lang];
+    const guideActive = s.guide < 6;
+    const lockedK = (k) => guideActive && FWA_GUIDE.indexOf(k) > s.guide;
+    keys.forEach((k) => { st[k] = { cls: lockedK(k) ? 'is-locked' : (guideActive && FWA_GUIDE[s.guide] === k ? 'is-target' : ''), aria: t[k].name + (lockedK(k) ? ' · ' + g.lockedShort : ''), open: (e) => this.openStation(k, e), href: FWA_PAGES[k] || '#', dot: s.visited[k] ? 'radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E4F6FF 45%, #8FDCFF 100%)' : 'linear-gradient(135deg, #FFFFFF 0%, #8FDCFF 30%, #5B9BD5 62%, #A98BFF 100%)' }; });
     const count = keys.filter((k) => s.visited[k]).length;
     const selCopy = s.sel ? t[s.sel] : null;
     const centre = (s.pan + s.vw / 2) / this.stageW();
     const hereKey = s.sel || keys.reduce((a, k) => (Math.abs(FWA_STATIONS[k] - centre) < Math.abs(FWA_STATIONS[a] - centre) ? k : a), keys[0]);
     const zones = t.zones.map((z) => ({
-      name: z.name, sub: z.sub, section: z.section, label: z.name + ' · ' + z.section + (z.key === hereKey ? ' · ' + t.here : ''),
+      name: z.name, sub: z.sub, section: lockedK(z.key) ? g.lockedShort : z.section, label: z.name + ' · ' + z.section + (z.key === hereKey ? ' · ' + t.here : ''),
       here: z.key === hereKey, hereText: t.here,
       l: FWA_ROOMS[z.key][0] + '%', t: FWA_ROOMS[z.key][1] + '%', w: FWA_ROOMS[z.key][2] + '%', h: FWA_ROOMS[z.key][3] + '%',
       border: s.sel === z.key ? '#FFFFFF' : (s.visited[z.key] ? 'rgba(255, 255, 255, 0.55)' : 'rgba(156, 196, 236, 0.35)'),
-      bg: s.sel === z.key ? 'rgba(91, 155, 213, 0.16)' : 'rgba(0, 0, 0, 0)',
+      bg: lockedK(z.key) ? 'rgba(7, 12, 24, 0.55)' : (s.sel === z.key ? 'rgba(91, 155, 213, 0.16)' : 'rgba(0, 0, 0, 0)'),
       go: () => this.openStation(z.key)
     }));
     const smooth = !s.dragging && !this.reduced();
@@ -857,6 +959,7 @@ class Component extends DCLogic {
       skipIntro: this.skipIntro,
       hud: this.hudView(),
       introVideoRef: this.introVideoRef,
+      eggOn: !!s.egg, eggRef: this.eggRef, openEgg: this.openEgg, eggBack: s.eggOut ? 'fwaEggBgOut 0.26s ease-in both' : 'fwaEggBgIn 0.3s ease-out both', eggAnim: s.eggOut ? 'fwaEggOut 0.26s cubic-bezier(0.4, 0, 1, 1) both' : 'fwaEggIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both', closeEgg: this.closeEgg, stopEgg: this.stopEgg,
       tagTyped: this.tag.slice(0, this.state.typed),
       tagRest: this.tag.slice(this.state.typed),
       progress: p,
@@ -886,12 +989,21 @@ class Component extends DCLogic {
       parallaxRef: this.parallaxRef,
       cabinTint: s.unlocked ? 'linear-gradient(180deg, rgba(91, 155, 213, 0.14), rgba(91, 155, 213, 0) 40%)' : 'rgba(0, 0, 0, 0)',
       sceneTransition: smooth ? 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-      showIntro: !s.sel,
+      showIntro: !s.sel && !s.introHidden,
+      closeIntro: () => this.setState({ introHidden: true }),
       hasSel: !!selCopy,
-      sel: selCopy ? { href: FWA_PAGES[s.sel] || '#', onCta: s.sel === 'hud' ? this.ctaMap : undefined, zone: selCopy.zone, title: selCopy.title, desc: selCopy.desc, cta: selCopy.cta, chips: selCopy.chips || [], hasChips: !!selCopy.chips } : { href: '#', zone: '', title: '', desc: '', cta: '', chips: [], hasChips: false },
+      sel: selCopy ? { href: FWA_PAGES[s.sel] || '#', onCta: undefined, zone: selCopy.zone, title: selCopy.title, desc: selCopy.desc, cta: selCopy.cta, chips: selCopy.chips || [], hasChips: !!selCopy.chips } : { href: '#', zone: '', title: '', desc: '', cta: '', chips: [], hasChips: false },
       exploredText: t.explored + ' ' + count + '/6',
       showToast: !!s.toast,
-      toastText: s.toast === 'unlock' ? t.toastUnlock : t.toastWelcome,
+      toastText: s.toast === 'unlock' ? t.toastUnlock : (s.toast === 'locked' ? g.locked : (s.toast === 'guideDone' ? g.done : (s.toast === 'step' ? g.stepDone.replace('{name}', t[FWA_GUIDE[Math.min(5, s.guide)]].name) : t.toastWelcome))),
+      g,
+      guideOn: guideActive && s.phase === 'cabin',
+      guideCount: Math.min(6, s.guide + 1) + ' / 6',
+      guideTitle: guideActive ? g.steps[s.guide].title : '',
+      guideText: guideActive ? g.steps[s.guide].text : '',
+      guideDots: FWA_GUIDE.map((k, i) => ({ bg: i < s.guide ? '#8FDCFF' : (i === s.guide ? 'linear-gradient(90deg, #FFFFFF, #8FDCFF, #A98BFF)' : 'rgba(200, 208, 217, 0.25)'), glow: i <= s.guide ? '0 0 8px rgba(143, 220, 255, 0.7)' : 'none' })),
+      skipGuide: this.skipGuide, focusTarget: this.focusTarget,
+      mini: { l: FWA_ROOMS[hereKey][0] + '%', t: FWA_ROOMS[hereKey][1] + '%', w: FWA_ROOMS[hereKey][2] + '%', h: FWA_ROOMS[hereKey][3] + '%', name: (t.zones.find((z) => z.key === hereKey) || { name: '' }).name },
       lightStrip: s.unlocked ? 'linear-gradient(90deg, #5B9BD5, #FFFFFF, #5B9BD5)' : 'rgba(91, 155, 213, 0.55)',
       lightGlow: s.unlocked ? '0 0 30px 6px rgba(156, 196, 236, 0.7)' : '0 0 14px 2px rgba(91, 155, 213, 0.35)',
       miniLeft: (8 + (s.pan / this.stageW()) * 204).toFixed(1) + 'px',

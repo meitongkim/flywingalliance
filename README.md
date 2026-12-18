@@ -1,4 +1,4 @@
-# FlyWing Alliance · 完整首页: design reference
+# FlyWing Alliance 逐翼航盟 · website design reference
 
 This is a design mockup created in a visual design tool, exported as a
 standalone page. Treat it as a REFERENCE MOCKUP, not production code:
@@ -9,7 +9,7 @@ rather than copy wholesale.
 
 ## Contents
 
-- `FlyWing.dc.html` — the artboard (a Design Component: an `<x-dc>`
+- `FlyWing.dc.html` — the cabin-map homepage. The other `*.dc.html` files are the subpages (Gallery, Studio, Certification, Rankings, About, Space, Submit, Rules, Licensing, Faq, Academy, News, Volunteer, Sitemap, Terms, Privacy, Support) and the shared `Nav` and `Footer`. Each is a Design Component; the first one is the artboard (a Design Component: an `<x-dc>`
   template + a small logic class). The values to replicate live in its
   inline `style="…"` attributes and the `<helmet><style>` block.
 - `assets/` — files uploaded to the design (images, fonts, media)

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>逐翼航盟 航空特讯</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #0F1A2E; }
+a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
+.fwa-page, .fwa-page a, .fwa-page button, .fwa-page label, .fwa-page summary { cursor: url(assets/60664e80829514bf06881e10c7ed2c6e.svg) 3 3, auto; }
+.fwa-page input, .fwa-page textarea { cursor: text; }
+.fwa-nav-link { transition: color 0.2s ease; }
+.fwa-nav-link:hover { color: #FFFFFF !important; }
+.fwa-card { transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+.fwa-card:hover { border-color: rgba(156, 196, 236, 0.7) !important; box-shadow: 0 0 36px rgba(91, 155, 213, 0.28); }
+.fwa-primary { transition: box-shadow 0.25s ease; }
+.fwa-primary:hover { box-shadow: 0 0 28px rgba(91, 155, 213, 0.65); color: #FFFFFF; }
+.fwa-ghost:hover { border-color: #FFFFFF !important; color: #FFFFFF; }
+.fwa-page a:focus-visible, .fwa-page button:focus-visible, .fwa-page input:focus-visible, .fwa-page select:focus-visible, .fwa-page textarea:focus-visible, .fwa-page summary:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+.fwa-page input[type=range] { accent-color: #5B9BD5; }
+.fwa-page details[open] .fwa-chev { transform: rotate(180deg); }
+.fwa-chev { transition: transform 0.25s ease; }
+@keyframes fwaRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fwa-rise { animation: fwaRise 0.5s ease-out both; }
+.fwa-rank { border-collapse: separate; border-spacing: 0; overflow: clip; }
+.fwa-rank tbody tr:last-child td, .fwa-rank tbody tr:last-child th { border-bottom: none; }
+@media (prefers-reduced-motion: reduce) { .fwa-card, .fwa-primary, .fwa-chev, .fwa-nav-link { transition: none; } .fwa-rise { animation: none; } }
+</style>
+</helmet>
+<div class="fwa-page" style="min-height: 100vh; background: #0F1A2E; color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<dc-import name="Nav" active="news" hint-size="100%,76px"></dc-import>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 16px"><span style="padding: 6px 12px; background: #B3261E; color: #FFFFFF; font-size: 15px; font-weight: 700">特讯</span><h1 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 900; letter-spacing: 0.04em">航空特讯</h1><span style="font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.3em; color: #9CC4EC">AVIATION FLASH</span></div>
+<span style="font-size: 15px; color: #C8D0D9">{{ today }}</span>
+</div>
+<div role="group" aria-label="按栏目筛选" style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 4px 6px; border-bottom: 1px solid rgba(200, 208, 217, 0.25)">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="7">
+<button onClick="{{ tab.pick }}" aria-pressed="{{ tab.pressed }}" style="position: relative; min-height: 48px; padding: 0 18px; border: none; background: none; color: {{ tab.color }}; font: inherit; font-size: 16px; font-weight: 700; border-bottom: 3px solid {{ tab.line }}">{{ tab.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top: 28px; padding: 16px 20px; border-left: 4px solid #B3261E; background: rgba(19, 34, 61, 0.72); font-size: 15px; line-height: 1.8; color: #E4EBF3"><strong>专栏供稿成员招募中</strong> —— 欢迎提供新涂装官宣、新机交付、调机动态、稀有机型到访、航点变动等一手航空资讯。<a href="mailto:love5201314you2025@163.com" style="margin-left: 8px">联系我们</a></div>
+<p role="status" style="margin: 22px 0 0; font-size: 14px; color: #C8D0D9">{{ countLine }} · 当前为示例快讯，正式内容由供稿成员发布。</p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<li class="fwa-card" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.08em; color: #9CC4EC"><span>{{ r.cat }}</span><span style="color: #C8D0D9">{{ r.d }}</span></span><h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5">{{ r.t }}</h3><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #C8D0D9">{{ r.s }}</p></li>
+</sc-for>
+</ul>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 36px; text-align: center; color: #C8D0D9; margin-top: 18px">这个栏目暂时还没有快讯。</div></sc-if>
+</section>
+<dc-import name="Footer" hint-size="100%,220px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all' }; }
+  renderVals() {
+    const tabs = [{"k": "all", "n": "全部"}, {"k": "livery", "n": "涂装彩绘"}, {"k": "delivery", "n": "新机交付"}, {"k": "swap", "n": "调机动态"}, {"k": "rare", "n": "稀有到访"}, {"k": "route", "n": "航点变动"}, {"k": "other", "n": "其他快讯"}];
+    const items = [{"c": "livery", "t": "示例快讯：新涂装官宣", "s": "某航空公司公布了一架客机的特别涂装。", "d": "12-17"}, {"c": "delivery", "t": "示例快讯：新机交付", "s": "一架新飞机完成交付并转场。", "d": "12-16"}, {"c": "swap", "t": "示例快讯：调机动态", "s": "一架客机调整了所属基地。", "d": "12-15"}, {"c": "rare", "t": "示例快讯：稀有机型到访", "s": "一种少见的机型降落在某机场。", "d": "12-14"}, {"c": "route", "t": "示例快讯：航点变动", "s": "一条航线宣布增班或停飞。", "d": "12-12"}, {"c": "other", "t": "示例快讯：其他资讯", "s": "机场运行方面的其他动态。", "d": "12-10"}];
+    const s = this.state;
+    const name = (k) => tabs.find((t) => t.k === k).n;
+    const list = items.filter((i) => s.cat === 'all' || i.c === s.cat);
+    const now = new Date();
+    const wk = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+    return {
+      today: now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日星期' + wk,
+      tabs: tabs.map((t) => ({ label: t.n, pressed: s.cat === t.k ? 'true' : 'false', color: s.cat === t.k ? '#FF8A80' : '#E4EBF3', line: s.cat === t.k ? '#B3261E' : 'transparent', pick: () => this.setState({ cat: t.k }) })),
+      countLine: '共 ' + list.length + ' 条快讯',
+      rows: list.map((i) => ({ cat: name(i.c), t: i.t, s: i.s, d: i.d })),
+      empty: list.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

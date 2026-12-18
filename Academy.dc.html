@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>逐翼航盟 逐翼学堂</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #0F1A2E; }
+a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
+.fwa-page, .fwa-page a, .fwa-page button, .fwa-page label, .fwa-page summary { cursor: url(assets/60664e80829514bf06881e10c7ed2c6e.svg) 3 3, auto; }
+.fwa-page input, .fwa-page textarea { cursor: text; }
+.fwa-nav-link { transition: color 0.2s ease; }
+.fwa-nav-link:hover { color: #FFFFFF !important; }
+.fwa-card { transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+.fwa-card:hover { border-color: rgba(156, 196, 236, 0.7) !important; box-shadow: 0 0 36px rgba(91, 155, 213, 0.28); }
+.fwa-primary { transition: box-shadow 0.25s ease; }
+.fwa-primary:hover { box-shadow: 0 0 28px rgba(91, 155, 213, 0.65); color: #FFFFFF; }
+.fwa-ghost:hover { border-color: #FFFFFF !important; color: #FFFFFF; }
+.fwa-page a:focus-visible, .fwa-page button:focus-visible, .fwa-page input:focus-visible, .fwa-page select:focus-visible, .fwa-page textarea:focus-visible, .fwa-page summary:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+.fwa-page input[type=range] { accent-color: #5B9BD5; }
+.fwa-page details[open] .fwa-chev { transform: rotate(180deg); }
+.fwa-chev { transition: transform 0.25s ease; }
+@keyframes fwaRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fwa-rise { animation: fwaRise 0.5s ease-out both; }
+.fwa-rank { border-collapse: separate; border-spacing: 0; overflow: clip; }
+.fwa-rank tbody tr:last-child td, .fwa-rank tbody tr:last-child th { border-bottom: none; }
+@media (prefers-reduced-motion: reduce) { .fwa-card, .fwa-primary, .fwa-chev, .fwa-nav-link { transition: none; } .fwa-rise { animation: none; } }
+</style>
+</helmet>
+<div class="fwa-page" style="min-height: 100vh; background: #0F1A2E; color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<dc-import name="Nav" active="academy" hint-size="100%,76px"></dc-import>
+<section style="position: relative; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden">
+<img src="assets/88866a3a02042bf88eca5d2c495a1c8b.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 90% 50%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 26, 46, 0.45) 0%, rgba(15, 26, 46, 0.7) 55%, #0F1A2E 100%), linear-gradient(90deg, rgba(15, 26, 46, 0.85) 0%, rgba(15, 26, 46, 0.2) 70%)"></div>
+<div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; padding-top: 120px; padding-bottom: 56px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #C8D0D9"><a href="FlyWing.dc.html" style="color: #C8D0D9">机舱首页</a><span aria-hidden="true">/</span><span style="color: #FFFFFF">逐翼学堂</span></p>
+<span style="margin-top: 22px; display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #9CC4EC"><svg width="26" height="12" viewBox="0 0 120 52" fill="#9CC4EC" aria-hidden="true"><path d="M2 50 C 34 44, 74 26, 118 2 C 92 24, 56 40, 2 50 Z"/><path d="M14 38 C 42 32, 74 18, 108 2 C 86 18, 56 30, 14 38 Z"/><path d="M28 26 C 50 21, 72 12, 96 2 C 80 13, 58 21, 28 26 Z"/></svg>FLYWING ACADEMY</span>
+<h1 style="margin: 12px 0 0; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: clamp(34px, 4.6vw, 60px); font-weight: 900; font-style: italic; letter-spacing: 0.08em; line-height: 1.15; text-shadow: 0 0 28px rgba(91, 155, 213, 0.35)">逐翼学堂</h1>
+<p style="margin: 16px 0 0; max-width: 640px; font-size: 17px; line-height: 1.8; color: #E4EBF3">由航空爱好者共同书写的科普专栏：从机型识别到火箭结构，从机场运作到深空摄影入门。</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px"><button class="fwa-ghost" onClick="{{ toggleMine }}" aria-pressed="{{ minePressed }}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.5); background: none; color: #E4EBF3; font: inherit; font-size: 15px; font-weight: 600">我的文章</button><button class="fwa-primary" onClick="{{ toggleWrite }}" aria-pressed="{{ writePressed }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.55); background: linear-gradient(120deg, #1A56B0 0%, #2E6EC4 55%, #5B9BD5 100%); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.08em">写科普</button></div>
+</div>
+</section><section style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; margin-top: 48px"><sc-if value="{{ showMine }}" hint-placeholder-val="{{ false }}">
+<div class="fwa-rise" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 28px; margin-bottom: 20px"><h2 style="margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.06em">我的文章</h2><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: #C8D0D9">登录后，你写的科普文章会显示在这里。</p></div>
+</sc-if>
+<sc-if value="{{ showWrite }}" hint-placeholder-val="{{ false }}">
+<div class="fwa-rise" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 28px; margin-bottom: 20px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.06em">写科普</h2>
+<sc-if value="{{ written }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: rgba(26, 86, 176, 0.3); border: 1px solid rgba(156, 196, 236, 0.5); font-size: 14px">文章已提交（设计稿演示，不会真正发送）。</p></sc-if>
+<form onSubmit="{{ sendArticle }}" style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #E4EBF3; grid-column: 1 / -1">文章标题<input type="text" name="title" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(200, 208, 217, 0.35); background: rgba(7, 12, 24, 0.55); color: #FFFFFF; font: inherit; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #E4EBF3; grid-column: 1 / -1">正文<textarea name="body" rows="6" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(200, 208, 217, 0.35); background: rgba(7, 12, 24, 0.55); color: #FFFFFF; font: inherit; font-size: 15px; resize: vertical; line-height: 1.7"></textarea></label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: flex-end"><button class="fwa-primary" type="submit" style="min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(200, 208, 217, 0.55); background: linear-gradient(120deg, #1A56B0 0%, #2E6EC4 55%, #5B9BD5 100%); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700">提交文章</button></div>
+</form>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px"><button class="fwa-card" onClick="{{ cat_civil }}" aria-pressed="{{ pr_civil }}" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 26px; padding-top: 30px; text-align: left; font: inherit; color: #FFFFFF; border-top: 3px solid #5B9BD5"><h3 style="margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.05em">民航航空科普</h3><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: #C8D0D9">机型识别、运行体系、飞行原理、机场运作与民航职业</p><span style="display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: #5B9BD5">阅读全文 →</span></button><button class="fwa-card" onClick="{{ cat_space }}" aria-pressed="{{ pr_space }}" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 26px; padding-top: 30px; text-align: left; font: inherit; color: #FFFFFF; border-top: 3px solid #5FD3A5"><h3 style="margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.05em">航天器材知识</h3><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: #C8D0D9">运载火箭、航天器、卫星、空间站与深空探测设备</p><span style="display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: #5FD3A5">阅读全文 →</span></button><button class="fwa-card" onClick="{{ cat_deep }}" aria-pressed="{{ pr_deep }}" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 26px; padding-top: 30px; text-align: left; font: inherit; color: #FFFFFF; border-top: 3px solid #B79CF0"><h3 style="margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.05em">深空摄影入门</h3><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: #C8D0D9">器材选型、拍摄参数、天体拍摄方法与后期处理</p><span style="display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: #B79CF0">阅读全文 →</span></button></div>
+<h2 style="margin: 56px 0 0; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 900; letter-spacing: 0.06em"><span aria-hidden="true" style="width: 4px; height: 24px; background: #5B9BD5"></span>最新文章<span style="font-size: 14px; font-weight: 500; letter-spacing: 0; color: #C8D0D9">{{ filterNote }}</span></h2>
+<p style="margin: 8px 0 0; font-size: 13px; color: #C8D0D9">当前为示例文章，正式内容由爱好者撰写发布。</p>
+<ul style="margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ arts }}" as="a" hint-placeholder-count="4">
+<li class="fwa-card" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div><span style="font-size: 12px; letter-spacing: 0.08em; color: {{ a.color }}">{{ a.cat }}</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">{{ a.t }}</h3></div><span style="font-size: 13px; color: #C8D0D9">{{ a.p }} · {{ a.d }}</span></li>
+</sc-for>
+</ul>
+<sc-if value="{{ noArts }}" hint-placeholder-val="{{ false }}"><div style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); padding: 32px; text-align: center; color: #C8D0D9">这个栏目暂时还没有文章。</div></sc-if></section>
+<dc-import name="Footer" hint-size="100%,220px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', mine: false, write: false, written: false }; }
+  renderVals() {
+    const cats = [{"k": "civil", "n": "民航航空科普", "c": "#5B9BD5"}, {"k": "space", "n": "航天器材知识", "c": "#5FD3A5"}, {"k": "deep", "n": "深空摄影入门", "c": "#B79CF0"}];
+    const arts = [{"c": "civil", "t": "示例文章：如何分辨常见窄体客机", "p": "摄影师甲", "d": "2026-12-10"}, {"c": "space", "t": "示例文章：运载火箭的基本结构", "p": "摄影师丁", "d": "2026-12-05"}, {"c": "deep", "t": "示例文章：第一次拍星空，需要准备什么", "p": "摄影师丁", "d": "2026-11-28"}, {"c": "civil", "t": "示例文章：机场是怎样运转的", "p": "摄影师乙", "d": "2026-11-20"}];
+    const s = this.state;
+    const list = arts.filter((a) => s.cat === 'all' || a.c === s.cat);
+    const out = {
+      showMine: s.mine, showWrite: s.write, written: s.written,
+      minePressed: s.mine ? 'true' : 'false', writePressed: s.write ? 'true' : 'false',
+      toggleMine: () => this.setState({ mine: !s.mine, write: false }),
+      toggleWrite: () => this.setState({ write: !s.write, mine: false, written: false }),
+      sendArticle: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ written: true }); },
+      filterNote: s.cat === 'all' ? '' : ' · ' + cats.find((c) => c.k === s.cat).n,
+      noArts: list.length === 0,
+      arts: list.map((a) => { const c = cats.find((x) => x.k === a.c); return { t: a.t, p: a.p, d: a.d, cat: c.n, color: c.c }; })
+    };
+    cats.forEach((c) => { out['cat_' + c.k] = () => this.setState({ cat: s.cat === c.k ? 'all' : c.k }); out['pr_' + c.k] = s.cat === c.k ? 'true' : 'false'; });
+    return out;
+  }
+}
+</script>
+</body>
+</html>
