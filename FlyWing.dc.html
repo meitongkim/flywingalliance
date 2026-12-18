@@ -43,7 +43,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 .fwa-zw:has(.fwa-outline path:hover) .fwa-zone-label { background: rgba(26, 86, 176, 0.92); transform: scale(1.06); }
 .fwa-hit:focus-visible { outline: none; }
 .fwa-zw:has(.fwa-hit:hover) .fwa-zone-label, .fwa-zw:has(.fwa-hit:focus-visible) .fwa-zone-label, .fwa-mk:hover .fwa-zone-label { background: rgba(26, 86, 176, 0.92); transform: scale(1.06); }
-.fwa-zone-label { transition: transform 0.25s ease, background 0.25s ease; }
+.fwa-zone-label { transition: transform 0.25s ease, background 0.25s ease; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) { .fwa-outline, .fwa-zone-label { transition: none; } }
 .fwa-zw.is-locked .fwa-mk > span:first-child { filter: grayscale(1) brightness(0.6); }
 .fwa-zw.is-locked .fwa-ping { display: none; }
@@ -57,11 +57,17 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 .fwa-ping-neon { background: conic-gradient(from 0deg, #8FDCFF, #5B9BD5, #A98BFF, #FFFFFF, #8FDCFF); -webkit-mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 2.5px), #000 calc(100% - 2px)); }
 @keyframes fwaPing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
 .fwa-ping { animation: fwaPing 1.8s ease-out infinite; }
+.fwa-mm { transition: transform 0.3s ease; animation: fwaMmIn 0.7s ease-out both; }
+.fwa-mm:hover, .fwa-mm:focus-visible { transform: translateY(-4px) scale(1.04); }
+.fwa-mm-img { animation: fwaMmFloat 4.5s ease-in-out infinite; }
+.fwa-mm-box { transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1), top 0.6s cubic-bezier(0.4, 0, 0.2, 1), width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1); animation: fwaMmGlow 1.8s ease-in-out infinite; }
+@keyframes fwaMmIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fwaMmFloat { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 6px rgba(143, 220, 255, 0.45)); } 50% { transform: translateY(-2px); filter: drop-shadow(0 0 12px rgba(143, 220, 255, 0.85)); } }
+@keyframes fwaMmGlow { 0%, 100% { box-shadow: 0 0 6px rgba(143, 220, 255, 0.6); background: rgba(143, 220, 255, 0.14); } 50% { box-shadow: 0 0 16px rgba(143, 220, 255, 1); background: rgba(143, 220, 255, 0.3); } }
+@media (prefers-reduced-motion: reduce) { .fwa-mm, .fwa-mm-img, .fwa-mm-box { animation: none; transition: none; } }
 @keyframes fwaRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .fwa-rise { animation: fwaRise 0.6s ease-out both; }
 .fwa-grad { background: linear-gradient(100deg, #FFFFFF 0%, #E4EBF3 45%, #9CC4EC 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.fwa-follow { position: fixed; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 1.5px solid rgba(156, 196, 236, 0.75); pointer-events: none; z-index: 50; transition: transform 0.14s ease-out, border-color 0.2s; opacity: 0; }
-@media (pointer: coarse) { .fwa-follow { display: none; } }
 @keyframes fwaPulse { 0% { box-shadow: 0 0 0 0 rgba(111, 211, 255, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(111, 211, 255, 0); } }
 @keyframes fwaBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .fwa-active-dot { animation: fwaPulse 1.4s ease-out infinite; }
@@ -73,7 +79,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 .fwa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .fwa-active-dot, .fwa-node, .fwa-flow, .fwa-caret { animation: none; } }
 
-@media (prefers-reduced-motion: reduce) { .fwa-ping, .fwa-rise { animation: none; } .fwa-follow { transition: none; } .fwa-station, .fwa-mark, .fwa-zone { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fwa-ping, .fwa-rise { animation: none; } .fwa-station, .fwa-mark, .fwa-zone { transition: none; } }
 </style>
 </helmet>
 <div class="fwa-root" onPointerMove="{{ onRootMove }}" onPointerLeave="{{ onRootLeave }}" style="position: relative; width: 100%; height: 100vh; min-height: 720px; overflow: hidden; background: #0F1A2E; color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
@@ -151,7 +157,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </div>
 </div>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 55%, rgba(8, 16, 31, 0) 55%, rgba(8, 16, 31, 0.55) 100%)"></div>
-<div ref="{{ followRef }}" class="fwa-follow" aria-hidden="true" style="position: absolute; left: 227px; top: 476px"></div></div>
+</div>
 
 <header style="position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box; padding: 18px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(180deg, rgba(8, 16, 31, 0.85), rgba(8, 16, 31, 0)); pointer-events: none">
 <div style="display: flex; align-items: center; gap: 12px; pointer-events: auto">
@@ -188,11 +194,11 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </sc-if>
 
 <div style="position: absolute; right: clamp(16px, 3vw, 40px); bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<button class="fwa-btn" onClick="{{ openMap }}" aria-label="{{ t.openMap }}" style="position: relative; width: 240px; padding: 8px 10px 7px; border-radius: 14px; border: none; background: none; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF; font: inherit">
+<button class="fwa-btn fwa-mm" onClick="{{ openMap }}" aria-label="{{ t.openMap }}" style="position: relative; width: 240px; padding: 8px 10px 7px; border-radius: 14px; border: none; background: none; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF; font: inherit">
 <span style="position: relative; display: block; width: 100%; aspect-ratio: 2640 / 1265">
 <span aria-hidden="true" style="position: absolute; left: 6%; right: 6%; top: 18%; bottom: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(91, 155, 213, 0.5), rgba(91, 155, 213, 0.18) 60%, rgba(91, 155, 213, 0)); filter: blur(10px); pointer-events: none"></span>
-<img src="assets/719cdc44d8be43b00d44bb41e3d9b70d.webp" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 0 6px rgba(143, 220, 255, 0.55))">
-<span aria-hidden="true" style="position: absolute; left: {{ mini.l }}; top: {{ mini.t }}; width: {{ mini.w }}; height: {{ mini.h }}; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #FFFFFF; background: rgba(143, 220, 255, 0.2); box-shadow: 0 0 10px rgba(143, 220, 255, 0.9)"></span>
+<img class="fwa-mm-img" src="assets/719cdc44d8be43b00d44bb41e3d9b70d.webp" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 0 6px rgba(143, 220, 255, 0.55))">
+<span class="fwa-mm-box" aria-hidden="true" style="position: absolute; left: {{ mini.l }}; top: {{ mini.t }}; width: {{ mini.w }}; height: {{ mini.h }}; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #FFFFFF; background: rgba(143, 220, 255, 0.2); box-shadow: 0 0 10px rgba(143, 220, 255, 0.9)"></span>
 <span style="position: absolute; left: 2px; top: 0; font-size: 11px; letter-spacing: 0.12em; color: #C8D0D9; text-shadow: 0 1px 6px rgba(8, 16, 31, 0.9)">{{ t.minimap }}</span>
 <span style="position: absolute; right: 2px; bottom: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8FDCFF; text-shadow: 0 1px 6px rgba(8, 16, 31, 0.9)">{{ mini.name }}</span>
 </span>
@@ -620,7 +626,7 @@ var FWA_COPY = {
     welcome: '欢迎登机 · 机舱系统已激活',
     title: '逐翼而行 共览天穹',
     subtitle: '逐翼航盟 —— 航空与航天摄影爱好者的公益社区',
-    promise: '无广告 · 无付费墙 · 全人工审核 · 作品著作权归原作者所有',
+    promise: '无广告 · 无付费墙 · 全人工审核',
     hint: '拖动探索机舱 · 点击光点进入舱段',
     selectZone: '选择舱段',
     openMap: '打开舱位图',
@@ -652,7 +658,7 @@ var FWA_COPY = {
     welcome: 'WELCOME ABOARD · CABIN ACTIVE',
     title: 'Where wings meet vision',
     subtitle: 'Fly-Wing Alliance — a non-profit community for aviation and aerospace photographers',
-    promise: 'No ads · No paywall · Every photo reviewed by people · Photographers keep their copyright',
+    promise: 'No ads · No paywall · Human-reviewed',
     hint: 'Drag to look around · Click a light to enter a zone',
     selectZone: 'Select your zone',
     openMap: 'Open cabin map',
@@ -708,7 +714,6 @@ class Component extends DCLogic {
     this.view = null; this.video = null; this.follow = null; this.drag = null; this.moved = false;
     this.viewRef = (el) => { this.view = el; if (el) this.measure(); };
     this.videoRef = (el) => { this.video = el; if (el) { el.muted = true; el.loop = true; el.playsInline = true; this.syncVideo(); } };
-    this.followRef = (el) => { this.follow = el; };
     this.parallax = null;
     this.parallaxRef = (el) => { this.parallax = el; };
     this.onDown = (e) => { if (e.button !== undefined && e.button !== 0) return; this.drag = { x: e.clientX, pan: this.state.pan }; this.moved = false; };
@@ -721,17 +726,12 @@ class Component extends DCLogic {
     };
     this.onUp = () => { this.drag = null; if (this.state.dragging) this.setState({ dragging: false }); setTimeout(() => { this.moved = false; }, 0); };
     this.onRootMove = (e) => {
-      if (!this.follow) return;
-      const hot = e.target && e.target.closest ? e.target.closest('button, a') : null;
-      this.follow.style.opacity = '1';
-      this.follow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) scale(' + (hot ? 1.35 : 1) + ')';
-      this.follow.style.borderColor = hot ? '#FFFFFF' : 'rgba(156, 196, 236, 0.75)';
       if (this.parallax && !this.reduced() && this.state.phase === 'cabin' && typeof window !== 'undefined') {
         const nx = e.clientX / (window.innerWidth || 1) - 0.5, ny = e.clientY / (window.innerHeight || 1) - 0.5;
         this.parallax.style.transform = 'scale(1.04) translate(' + (-nx * 14).toFixed(1) + 'px,' + (-ny * 10).toFixed(1) + 'px)';
       }
     };
-    this.onRootLeave = () => { if (this.follow) this.follow.style.opacity = '0'; };
+    this.onRootLeave = () => {};
     this.panLeft = () => this.setState({ pan: this.clamp(this.state.pan - this.state.vw * 0.3) });
     this.panRight = () => this.setState({ pan: this.clamp(this.state.pan + this.state.vw * 0.3) });
     this.setZh = () => this.setState({ lang: 'zh' });
@@ -975,7 +975,7 @@ class Component extends DCLogic {
       decA: this.scramble('航空与航天摄影平台 · AVIATION PHOTOGRAPHY PLATFORM', this.state.dec),
       decB: this.scramble('全球 GLOBAL', this.state.dec),
       t, st, zones,
-      viewRef: this.viewRef, videoRef: this.videoRef, followRef: this.followRef,
+      viewRef: this.viewRef, videoRef: this.videoRef,
       onDown: this.onDown, onMove: this.onMove, onUp: this.onUp,
       onRootMove: this.onRootMove, onRootLeave: this.onRootLeave,
       panLeft: this.panLeft, panRight: this.panRight,
