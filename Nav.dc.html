@@ -2,6 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>逐翼航盟 导航栏</title>
 <script src="./support.js"></script>
 </head>
@@ -18,16 +19,31 @@ body { margin: 0; }
 .fwa-navcta:hover { box-shadow: 0 0 24px rgba(91, 155, 213, 0.65); }
 .fwa-nav button:focus-visible, .fwa-nav a:focus-visible, .fwa-nav input:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .fwa-nav-link { transition: none; } }
+.fwa-burger { display: none; }
+@media (max-width: 760px) {
+  .fwa-nav { padding: 10px 14px !important; }
+  .fwa-nav .fwa-brand-sub { display: none !important; }
+  .fwa-burger { display: flex; margin-left: auto; }
+  .fwa-nav > nav, .fwa-nav > .fwa-acts { display: none !important; width: 100%; }
+  .fwa-nav.is-open > nav { display: block !important; }
+  .fwa-nav.is-open > .fwa-acts { display: flex !important; flex-wrap: wrap; padding: 6px 0 4px; border-top: 1px solid rgba(156, 196, 236, 0.25); }
+  .fwa-nav > nav > ul { flex-direction: column; align-items: stretch !important; gap: 0 !important; }
+  .fwa-nav > nav > ul > li > a, .fwa-nav > nav > ul > li > button { width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 0 6px !important; }
+  .fwa-nav > nav svg[aria-hidden="true"] { left: 6px !important; margin-left: 0 !important; bottom: 6px !important; }
+  .fwa-nav > nav > ul > li > ul { position: static !important; min-width: 0 !important; margin: 0 0 6px 12px !important; box-shadow: none !important; }
+  .fwa-nav > .fwa-acts [role="dialog"] { position: fixed !important; top: 64px !important; left: 12px !important; right: 12px !important; width: auto !important; }
+}
 </style>
 </helmet>
-<header class="fwa-nav" style="position: sticky; top: 0; z-index: 30; box-sizing: border-box; width: 100%; padding: 12px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; background: rgba(12, 22, 40, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(200, 208, 217, 0.18); color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<header class="fwa-nav {{ navCls }}" style="position: sticky; top: 0; z-index: 30; box-sizing: border-box; width: 100%; padding: 12px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; background: rgba(12, 22, 40, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(200, 208, 217, 0.18); color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
 <a href="FlyWing.dc.html" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
 <svg width="46" height="21" viewBox="0 0 120 52" aria-hidden="true"><defs><linearGradient id="fwaNavWing" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1A56B0"/><stop offset="0.55" stop-color="#5B9BD5"/><stop offset="1" stop-color="#C8D0D9"/></linearGradient></defs><g fill="url(#fwaNavWing)"><path d="M2 50 C 34 44, 74 26, 118 2 C 92 24, 56 40, 2 50 Z"/><path d="M14 38 C 42 32, 74 18, 108 2 C 86 18, 56 30, 14 38 Z"/><path d="M28 26 C 50 21, 72 12, 96 2 C 80 13, 58 21, 28 26 Z"/></g></svg>
 <span style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 18px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.1">逐翼航盟</span>
-<span style="font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; color: #C8D0D9; line-height: 1.1">FLY-WING ALLIANCE</span>
+<span class="fwa-brand-sub" style="font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; color: #C8D0D9; line-height: 1.1">FLY-WING ALLIANCE</span>
 </span>
 </a>
+<button class="fwa-burger" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="{{ menuLabel }}" style="width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid rgba(156, 196, 236, 0.6); background: rgba(19, 34, 61, 0.6); padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{ menuIcon }}"></path></svg></button>
 <nav aria-label="主导航" style="min-width: 0">
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px">
 <sc-for list="{{ items }}" as="item" hint-placeholder-count="6">
@@ -55,7 +71,7 @@ body { margin: 0; }
 </li>
 </ul>
 </nav>
-<div style="flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap">
+<div class="fwa-acts" style="flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap">
 <span style="position: relative; display: flex">
 <button class="fwa-bell" onClick="{{ toggle }}" aria-expanded="{{ expanded }}" aria-label="{{ bellLabel }}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(200, 208, 217, 0.4); background: rgba(19, 34, 61, 0.6); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
@@ -114,7 +130,7 @@ body { margin: 0; }
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","archive","academy","news","space","ranks","studio","cert","about","submit","volunteer"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { open: false, readIds: [], flt: 'all', more: false, auth: false, tab: 'login', done: false, user: '' }; }
+  constructor(props) { super(props); this.state = { open: false, menu: false, readIds: [], flt: 'all', more: false, auth: false, tab: 'login', done: false, user: '' }; }
   renderVals() {
     const active = this.props.active ?? 'home';
     const s = this.state;
@@ -141,6 +157,9 @@ class Component extends DCLogic {
     const tabStyle = (on) => ({ bg: on ? '#1A56B0' : 'rgba(19, 34, 61, 0.6)', border: on ? '#9CC4EC' : 'rgba(200, 208, 217, 0.3)' });
     const pill = (on) => ({ bg: on ? '#1A56B0' : 'rgba(19, 34, 61, 0.6)', border: on ? '#9CC4EC' : 'rgba(200, 208, 217, 0.3)' });
     return {
+      navCls: s.menu ? 'is-open' : '', menuExpanded: s.menu ? 'true' : 'false', menuLabel: s.menu ? '关闭菜单' : '打开菜单',
+      menuIcon: s.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menu: !s.menu, open: false, more: false }),
       items: defs.map((d) => ({ label: d.label, href: d.href, isActive: d.key === active, current: d.key === active ? 'page' : 'false', color: d.key === active ? '#FFFFFF' : '#C8D0D9' })),
       moreActive, moreColor: moreActive ? '#FFFFFF' : '#C8D0D9', moreOpen: s.more, moreExpanded: s.more ? 'true' : 'false',
       toggleMore: () => this.setState({ more: !s.more, open: false }),

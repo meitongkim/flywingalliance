@@ -2,6 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>逐翼航盟 社区榜单</title>
 <script src="./support.js"></script>
 </head>
@@ -33,6 +34,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .fwa-card, .fwa-primary, .fwa-chev, .fwa-nav-link { transition: none; } .fwa-rise { animation: none; } }
 .fwa-emblem { position: absolute; right: clamp(24px, 6vw, 96px); top: 50%; width: clamp(200px, 24vw, 340px); aspect-ratio: 1; transform: translateY(-46%); mix-blend-mode: screen; opacity: 0.92; pointer-events: none; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0) 72%); mask-image: radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0) 72%); }
 @media (max-width: 960px) { .fwa-emblem { display: none; } }
+@media (max-width: 760px) { .fwa-podium { flex-direction: column; align-items: stretch !important; gap: 14px !important; } .fwa-podium > .fwa-card { margin-top: 0 !important; padding: 18px !important; } .fwa-podium > .fwa-card:nth-child(2) { order: -1; } }
 </style>
 </helmet>
 <div class="fwa-page" style="min-height: 100vh; background: #0F1A2E; color: #FFFFFF; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
@@ -53,7 +55,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
 <div style="display: flex; flex-direction: column">
 <span style="font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #9CC4EC">LEADERBOARD · 月度榜单</span>
-<h2 style="margin: 10px 0 0; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: clamp(26px, 3vw, 36px); font-weight: 900; font-style: italic; letter-spacing: 0.08em; line-height: 1.25">{{{{ periodTitle }}}}</h2>
+<h2 style="margin: 10px 0 0; font-family: 'FlyWingAeroCN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: clamp(26px, 3vw, 36px); font-weight: 900; font-style: italic; letter-spacing: 0.08em; line-height: 1.25">{{ periodTitle }}</h2>
 <p style="margin: 12px 0 0; max-width: 720px; font-size: 16px; line-height: 1.8; color: #C8D0D9">榜单每月更新，按当期过审作品与社区互动综合排序。</p>
 </div>
 <div role="group" aria-label="榜单周期" style="display: flex; gap: 8px">
@@ -62,7 +64,7 @@ a { color: #9CC4EC; } a:hover { color: #FFFFFF; }
 </sc-for>
 </div>
 </div>
-<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
+<div class="fwa-podium" style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
 <div class="fwa-card" style="position: relative; box-sizing: border-box; padding: 28px; border-radius: 18px; background: rgba(19, 34, 61, 0.72); border: 1px solid rgba(200, 208, 217, 0.26); margin-top: 36px; flex: 1 1 220px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 32px 24px; box-shadow: 0 0 32px rgba(200, 208, 217, 0.15)">
 <span style="font-family: 'Montserrat', 'Noto Sans SC', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: #9CC4EC">NO.2</span>
 <div data-picture-slot style="width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(160deg, #2E5A92, #13223D); border: 2px solid rgba(200, 208, 217, 0.5); display: flex; align-items: center; justify-content: center; color: #E4EBF3; font-size: 12px">头像</div>
